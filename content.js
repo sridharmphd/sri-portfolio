@@ -645,5 +645,5 @@ window.SITE={
   "meeting": "https://calendar.google.com/calendar/appointments/schedules/AcZssZ27_GKmy-EJXFOolpHaH1QVceTIOmp-p3JPxDRpG0sp8yrKm9l9e6YmQwMvM1yjRug4pc6L3yT-?gv=true",
   "linkedin": "https://www.linkedin.com/in/sridharm/"
  },
- "footer": "Sridhar M. All rights reserved."
+ "footer": "Sridhar M. 2027 All rights reserved."
 };

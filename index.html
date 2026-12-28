@@ -40,7 +40,7 @@ h2{font-size:24px;margin:44px 0 16px;color:var(--acc)}
 .btn:first-of-type{background:var(--acc);color:var(--bg)}
 .btn:hover{transform:translateY(-3px)}
 .btn{border-radius:30px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stats.four{grid-template-columns:repeat(4,1fr)}.stats [hidden]{display:none!important}@media(max-width:900px){.stats.four{grid-template-columns:repeat(2,1fr)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;transition:transform .25s,box-shadow .25s}
 .card:hover{transform:translateY(-4px);box-shadow:0 10px 24px #0002}
 .card{border-radius:20px}
@@ -77,8 +77,8 @@ a{color:var(--acc)}
 .about{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:start}
 .about .photo{aspect-ratio:3/4}
 footer{margin-top:50px;text-align:center;color:var(--mute);font-size:14px}
-@media(max-width:720px){.about{grid-template-columns:1fr}.about .photo{max-width:220px}.stats{grid-template-columns:1fr}}
-.stage svg{display:block;width:100%;max-width:420px;margin:auto}
+@media(max-width:720px){.about{grid-template-columns:1fr}.about .photo{max-width:220px}.stats,.stats.four{grid-template-columns:1fr}}
+.stage svg{display:block;width:100%;max-width:420px;margin:auto;user-select:none}.spinhint{margin:2px 0 6px;text-align:center;font-size:12px;opacity:.6}
 .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .tabs button{font:600 13px "Segoe UI",sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:5px 12px;cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -177,6 +177,10 @@ header nav a:last-child{margin-right:40px}
 <main class="wrap" id="top"></main>
 <script>
 const $=(t,a)=>a.map(t).join("");
+// PROJECTS: add one ["Title","Short description"], per project between the [ ]. The section and menu link appear by themselves.
+const PROJECTS=[
+
+];
 const card=(h,p)=>`<div class="card reveal"><b>${h}</b><div class="mute">${p}</div></div>`;
 const sec=(id,title,html)=>`<section id="${id}"><h2>${title}</h2>${html}</section>`;
 const photo=(file,label)=>`<div class="photo">${label}<img src="images/${file}" alt="${label}" onerror="this.remove()"></div>`;
@@ -209,20 +213,22 @@ const certs=[
 ["Autodesk",["AutoCAD for Design and Drafting Prep","AutoCAD","Fusion CAM","Fusion Sketching and Part Modeling","Fusion CAD Fundamentals"]],
 ["Teaching and AI",["Teaching and Learning for the 21st Century","Global MOOC on Ethics of AI","Building Interactive Educational Apps with Generative AI","ICT Application in Teaching and Learning (2020)"]],
 ["Industry training",["CNC Operation, Makino, Bangalore (2012)","Fuel Injection Technology workshop (2007)"]]];
+// EDUCATION: one ["Degree","College"] per entry, newest first. To add a PhD, put  ["PhD in ...","University name"],  right after the [ below.
 const edu=[["M.E. CAD/CAM Engineering","Surya Engineering College, Anna University"],["B.E. Mechanical Engineering","K.S.R. College of Engineering, Anna University"],["Diploma in Mechanical Engineering","Thiru Ramakrishna Nallami Polytechnic College"]];
 const gallery=["B.E. at K.S.R. College of Engineering, 2009","Guest lecture, Erode Sengunthar Engineering College, 2013","Guest lecture, Annai College of Polytechnic, 2013","DMW course for polytechnic colleges","Campus recruitment drive, Maharaja Engineering College, 2014","Guest lecture, Kongunadu Polytechnic College, 2014","Skills exam assessor, Government ITI Coimbatore, 2014","CNC training, Sri Rajiv Gandhi Polytechnic College, 2014","Seminar, Kongunadu College of Engineering & Technology, 2014","Guest lecture, Thevanesam Erudhaya Ammal Polytechnic, 2014","Mecspark inaugural, Sasurie College of Engineering, 2016","Guest lecture, Aravindar Polytechnic College, 2016","UTAS Oman, 2016–2022","DMW CNC Centre, India, 2009–2016"];
-const gear=`<div class="stage"><svg id="stage" viewBox="0 0 320 280" role="img" aria-label="Animation: CNC milling, CNC turning, waterjet cutting, laser cutting, 3D printing and CAD drawing"></svg><div class="tabs">${[["CNC milling","M9 3h6v9H9zM9 6l6 3M9 9l6 3M3 16h18v5H3z"],["CNC turning","M3 6h4v12H3zM7 8h7v8H7zM14 10h6v4h-6zM14 8l3-5h3"],["Waterjet cutting","M8 2h8v5l-3 4h-2L8 7zM12 13c2 3 3 4 3 5.500a3 3 0 0 1-6 0c0-1.500 1-2.500 3-5.500z"],["Laser cutting","M8 2h8l-4 7zM12 9v8M12 18l-6 3M12 18l6 3M12 18v4M7 16h-3M17 16h3"],["3D printing","M9 3h6v5l-3 3-3-3zM5 14h14M5 17.500h14M5 21h14"],["CAD design","M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"]].map(([t,d],i)=>`<button type="button" data-s="${i}" title="${t}" aria-label="${t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`).join("")}</div></div>`;
+const gear=`<div class="stage"><svg id="stage" viewBox="0 0 320 280" role="img" aria-label="Animation: CNC milling of the letters SRI in metal, CNC turning, waterjet cutting, laser cutting of the Cad Cam Tamil logo, 3D printing and CAD drawing"></svg><p class="spinhint">&#8635; Drag to rotate 360°</p><div class="tabs">${[["CNC milling","M9 3h6v9H9zM9 6l6 3M9 9l6 3M3 16h18v5H3z"],["CNC turning","M3 6h4v12H3zM7 8h7v8H7zM14 10h6v4h-6zM14 8l3-5h3"],["Waterjet cutting","M8 2h8v5l-3 4h-2L8 7zM12 13c2 3 3 4 3 5.500a3 3 0 0 1-6 0c0-1.500 1-2.500 3-5.500z"],["Laser cutting","M8 2h8l-4 7zM12 9v8M12 18l-6 3M12 18l6 3M12 18v4M7 16h-3M17 16h3"],["3D printing","M9 3h6v5l-3 3-3-3zM5 14h14M5 17.500h14M5 21h14"],["CAD design","M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"]].map(([t,d],i)=>`<button type="button" data-s="${i}" title="${t}" aria-label="${t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`).join("")}</div></div>`;
 
 document.getElementById("top").innerHTML=
 `<div class="hero"><div><h1>Sridhar Mohanasundararajan</h1><p class="role">Mechanical Engineering Educator | CAD/CAM, CNC & Advanced Manufacturing</p><p class="post">Mechanical Instructor, University of Doha for Science and Technology, Qatar</p><p class="mute">15+ years in CAD/CAM, CNC machining and advanced manufacturing across India, Oman and Qatar.</p><a class="btn" href="#exp">View experience</a><a class="btn" href="#contact">Contact me</a><a class="btn" href="CV_Sridhar_Mohanasundararajan.pdf" download>Download CV</a></div>${gear}</div>
-<div class="stats">${$(([n,s,l])=>`<div class="card reveal"><div class="num"><span data-n="${n}">0</span>${s}</div><div class="mute">${l}</div></div>`,[[15,"+","years of experience"],[3,"","countries: India, Oman, Qatar"]])}<a class="card reveal yt" href="https://www.cadcamtamil.in/" target="_blank" rel="noopener"><img src="images/cadcamtamil-logo.png" alt="Cad Cam Tamil" width="72" height="67"><span><span class="num">67K+</span><span class="mute">Cad Cam Tamil subscribers</span></span></a></div>`
+<div class="stats">${$(([n,s,l])=>`<div class="card reveal"><div class="num"><span data-n="${n}">0</span>${s}</div><div class="mute">${l}</div></div>`,[[15,"+","years of experience"],[3,"","countries: India, Oman, Qatar"]])}<a class="card reveal yt" href="https://www.cadcamtamil.in/" target="_blank" rel="noopener"><img src="images/cadcamtamil-logo.png" alt="Cad Cam Tamil" width="72" height="67"><span><span class="num" id="subs-ta">67K+</span><span class="mute">Cad Cam Tamil subscribers<span id="vids-ta"></span></span></span></a><a class="card reveal yt" id="subs-en-card" href="https://www.youtube.com/cadcamengg" target="_blank" rel="noopener" hidden><span><span class="num" id="subs-en"></span><span class="mute">Cad Cam Engg subscribers<span id="vids-en"></span></span></span></a></div>`
 +sec("about","About me",`<div class="about">${photo("photo.jpg","Profile photo")}<div class="card reveal story"><p>I am a mechanical engineering professional and educator from Tamil Nadu, India, with over 15 years of combined industry and teaching experience across India, Oman and Qatar. I hold an M.E. in CAD/CAM Engineering from Anna University.</p><p>I began my career at DMW CNC Centre, the training division of DMW CNC Solutions India Pvt. Ltd. Working in several roles there gave me broad hands-on experience in CNC machining, CAD/CAM and industry-oriented skill development. My last role was Head of Training and Development, where I designed and delivered training programs matched to real manufacturing needs.</p><p>I then spent over six years at the University of Technology and Applied Sciences, Nizwa, Oman, with a strong focus on practical learning and manufacturing technologies. I now work at the University of Doha for Science and Technology, Qatar, where I teach, run laboratory training and take part in applied research.</p><p>My research interests include CNC machining, abrasive waterjet cutting, laser cutting, surface texturing and eco-friendly manufacturing. I founded the <a href="https://www.cadcamtamil.in/" target="_blank" rel="noopener">Cad Cam Tamil</a> platform to make mechanical engineering, CAD/CAM and manufacturing concepts accessible to students and professionals.</p><p class="mute">Languages: English, Tamil</p></div></div>`)
 +sec("exp","Experience",`<div class="tl">${$(e=>`<div class="card reveal"><b>${e[0]}</b> <span class="mute">· ${e[2]}</span><div class="role">${e[1]}</div><ul>${$(x=>`<li>${x}</li>`,e[3])}</ul></div>`,exp)}</div>`)
 +sec("skills","Skills",`<div class="skillgrid">${$(([t,l])=>`<div class="card reveal skill"><b>${t}</b><div class="tools">${$(x=>x in PICS?`<button type="button" class="tool" data-pic="${PICS[x]}" data-name="${x}"><img src="images/skill-${PICS[x]}.jpg" alt="" loading="lazy">${x}</button>`:`<span class="tool">${x}</span>`,l)}</div></div>`,skills)}</div><p class="mute hint">Point at or tap a tool to see its picture.</p>`)
 +sec("certs","Certifications",`<div class="certgrid">${certs.map(([t,l],k)=>{const n=CUT[k+1]-CUT[k];return `<button type="button" class="card reveal certcard" data-g="${k}" aria-haspopup="dialog"><span class="head"><b>${t}</b><span class="count">${l.length} &rsaquo;</span></span><span class="peek">${CERTS.slice(CUT[k],CUT[k]+Math.min(n,4)).map((x,j)=>`<img src="images/cert-${CUT[k]+j+1}.jpg" alt="" loading="lazy">`).join("")}${n>4?`<em>+${n-4}</em>`:""}</span></button>`}).join("")}</div>${link("https://www.credly.com/users/sridhar.m","Verify badges on Credly")}${certs.map(([t,l],k)=>`<dialog class="group" aria-label="${t}"><h3>${t}</h3><ul>${$(x=>`<li>${x}</li>`,l)}</ul><div class="minis">${CERTS.map((n,i)=>i>=CUT[k]&&i<CUT[k+1]?`<button type="button" class="thumb" data-c="${i}" title="${n}" aria-label="Enlarge certificate: ${n}"><img src="images/cert-${i+1}.jpg" alt="${n}" loading="lazy"></button>`:"").join("")}</div><form method="dialog"><button class="close">Close</button></form></dialog>`).join("")}`)
 +sec("edu","Education",`<div class="grid">${$(c=>card(...c),edu)}</div>`)
 +sec("projects","Research",`<div class="card reveal interests"><b>Research interests</b><ul><li>CNC machining</li><li>Abrasive waterjet cutting</li><li>Laser cutting</li><li>Surface texturing</li><li>Eco-friendly manufacturing</li></ul></div><p class="card reveal">Peer reviewer for Alexandria Engineering Journal.</p>${link("https://orcid.org/0009-0004-9278-147X","ORCID profile")}`)
-+sec("courses","Courses",`<div class="card reveal brand"><a href="https://www.cadcamtamil.in/" target="_blank" rel="noopener"><img src="images/cadcamtamil-logo.png" alt="Cad Cam Tamil logo" width="96" height="90"></a><p>Free, practical engineering tutorials with 67K+ subscribers and 1,347+ videos: AutoCAD, Creo, SOLIDWORKS, Fusion, CATIA V5, CNC, Engineering Graphics and Production Drawing.</p></div>${link("https://www.youtube.com/@CadCamTamil","YouTube: Tamil")}${link("https://www.youtube.com/cadcamengg","YouTube: English")}${link("https://www.udemy.com/user/cad-cam-tamil","Udemy")}${link("https://www.cadcamtamil.in/","Cad Cam Tamil")}`)
++(PROJECTS.length?sec("work","Projects",`<div class="grid">${$(c=>card(...c),PROJECTS)}</div>`):"")
++sec("courses","Courses",`<div class="card reveal brand"><a href="https://www.cadcamtamil.in/" target="_blank" rel="noopener"><img src="images/cadcamtamil-logo.png" alt="Cad Cam Tamil logo" width="96" height="90"></a><p>Free, practical engineering tutorials with <span id="subs-text">67K+</span> subscribers and <span id="vids-text">1,347+</span> videos: AutoCAD, Creo, SOLIDWORKS, Fusion, CATIA V5, CNC, Engineering Graphics and Production Drawing.</p></div>${link("https://www.youtube.com/@CadCamTamil","YouTube: Tamil")}${link("https://www.youtube.com/cadcamengg","YouTube: English")}${link("https://www.udemy.com/user/cad-cam-tamil","Udemy")}${link("https://www.cadcamtamil.in/","Cad Cam Tamil")}`)
 +sec("gallery","Gallery",`<div class="card reveal wide">${show(0,"Highlights")}</div><div class="grid">${gallery.map((t,i)=>`<figure class="card reveal">${show(i+1,t)}<figcaption>${t}</figcaption></figure>`).join("")}</div>`)
 +sec("contact","Contact",`<p class="card reveal">I welcome enquiries about training, research collaboration and guest lectures.<br><a href="mailto:sridhar@cadcamtamil.in">sridhar@cadcamtamil.in</a><br><span class="mute">Based in Doha, Qatar</span></p>${link("https://calendar.google.com/calendar/appointments/schedules/AcZssZ27_GKmy-EJXFOolpHaH1QVceTIOmp-p3JPxDRpG0sp8yrKm9l9e6YmQwMvM1yjRug4pc6L3yT-?gv=true","Request a meeting")}${link("https://www.linkedin.com/in/sridharm/","LinkedIn")}`)
 +`<footer>© ${new Date().getFullYear()} Sridhar M. All rights reserved.</footer>`;
@@ -250,6 +256,15 @@ function showPic(el){peek.querySelector("img").src=`images/skill-${el.dataset.pi
 const hidePic=()=>peek.classList.remove("on");
 document.querySelectorAll("button.tool").forEach(el=>{el.onpointerenter=e=>{if(e.pointerType==="mouse")showPic(el)};el.onpointerleave=e=>{if(e.pointerType==="mouse")hidePic()};el.onfocus=el.onclick=()=>showPic(el);el.onblur=hidePic});
 addEventListener("scroll",hidePic,{passive:true});addEventListener("keydown",e=>{if(e.key==="Escape")hidePic()});
+// menu link for Projects, and live YouTube counts (subscribers.json is refreshed by GitHub)
+if(PROJECTS.length)document.querySelector('nav a[href="#edu"]').insertAdjacentHTML("afterend",'<a href="#work">Projects</a>');
+const short=n=>new Intl.NumberFormat("en",{notation:"compact",maximumFractionDigits:1}).format(n);
+fetch("subscribers.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;
+ const set=(id,v)=>document.getElementById(id).textContent=v,num=n=>n.toLocaleString("en");
+ if(d.tamil>0){set("subs-ta",short(d.tamil));set("subs-text",short(d.tamil))}
+ if(d.tamilVideos>0){set("vids-ta"," · "+num(d.tamilVideos)+" videos");set("vids-text",num(d.tamilVideos))}
+ if(d.englishVideos>0)set("vids-en"," · "+num(d.englishVideos)+" videos");
+ if(d.english>0){document.getElementById("subs-en").textContent=short(d.english);document.getElementById("subs-en-card").hidden=false;document.querySelector(".stats").classList.add("four")}}).catch(()=>{});
 const groups=[...document.querySelectorAll("dialog.group")];
 document.querySelectorAll(".certcard").forEach(el=>el.onclick=()=>groups[+el.dataset.g].showModal());
 groups.forEach(d=>d.onclick=e=>{if(e.target===d)d.close()});
@@ -264,70 +279,184 @@ big.draggable=false;big.style.touchAction="pan-y";
 // hero: milling, turning, waterjet, laser, 3D printing and CAD drawing take turns
 const stage=document.getElementById("stage"),tabs=[...document.querySelectorAll(".tabs button")];
 const C="var(--acc)",ink="#2b1a12",line=(d,w=2,c=C,x="")=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${x}/>`;
-const PART="M60 200V120H110V80H190Q230 80 230 120V150H260V200Z";
-const probe=document.createElementNS("http://www.w3.org/2000/svg","path");probe.setAttribute("d",PART);
+// milling engraves the name as single-stroke letters (0-1 grid per letter)
+const FONT={S:["1,.1 .75,0 .25,0 0,.15 0,.35 .25,.48 .75,.52 1,.65 1,.85 .75,1 .25,1 0,.9"],R:["0,1 0,0 .7,0 1,.15 1,.35 .7,.5 0,.5",".5,.5 1,1"],I:[".15,0 .85,0",".5,0 .5,1",".15,1 .85,1"],D:["0,0 0,1 .55,1 1,.75 1,.25 .55,0 0,0"],H:["0,0 0,1","1,0 1,1","0,.5 1,.5"],A:["0,1 .5,0 1,1",".2,.62 .8,.62"]};
+const moves=[];let at=[52,200];
+[..."SRI"].forEach((ch,i)=>FONT[ch].forEach(st=>{const q=st.split(" ").map(v=>{const[x,y]=v.split(",");return[68+i*68+x*48,96+y*80]});
+ q.forEach((pt,k)=>{const len=Math.hypot(pt[0]-at[0],pt[1]-at[1]);if(len)moves.push({a:at,b:pt,cut:k>0,w:len*(k?1:.35)});at=pt})}));
+const total=moves.reduce((n,m)=>n+m.w,0);
+// laser cuts the Cad Cam Tamil logo: small details first, outline last
+const LOGO=["M181.6 197.7L178.7 202.0L173.8 199.2L174.2 199.0L174.3 197.5L175.9 196.8L179.4 197.5L180.1 196.4Z","M170.8 78.8L172.8 75.5L172.8 74.6L178.7 76.8L184.0 79.6L175.7 78.3Z","M203.7 203.0L203.8 206.2L202.1 207.3L201.5 206.1L201.7 203.9L200.5 204.7L200.1 206.9L198.2 206.7L198.5 204.1L197.1 204.9L196.7 206.9L194.9 206.9L195.3 202.8L197.1 202.7L197.9 203.2L199.8 202.6L200.9 203.1L203.3 202.4Z","M223.5 192.2L226.1 195.4L225.4 195.4L224.7 196.8L222.1 194.3L222.0 196.4L223.5 197.5L221.3 198.8L220.0 196.5L219.6 196.5L219.2 198.5L220.0 199.6L219.9 200.7L219.3 201.2L217.4 200.5L217.6 199.7L216.4 197.5L217.6 196.3L218.8 196.3L220.0 194.4L221.3 194.3L222.6 192.1Z","M196.1 164.5L194.7 170.1L191.9 175.6L190.3 172.2L190.8 168.6L193.0 165.8Z","M217.2 201.3L216.4 202.4L214.9 202.4L214.2 203.4L212.9 203.9L211.7 203.1L211.4 200.9L209.9 201.6L210.6 204.9L208.7 205.3L208.0 204.2L207.9 202.1L207.1 202.3L206.9 203.0L205.9 200.7L209.2 200.2L210.6 199.3L211.2 200.6L211.7 200.6L212.9 199.1L215.5 198.1Z","M182.6 201.9L183.9 200.5L186.2 200.0L188.2 200.6L189.0 202.4L188.4 202.8L185.7 201.6L184.7 202.6L185.1 203.8L186.6 203.1L188.3 204.2L189.3 202.7L190.5 202.3L193.8 202.6L194.4 203.3L193.6 205.4L193.7 206.6L192.3 206.8L191.0 206.1L189.3 206.3L189.1 207.0L188.2 204.5L186.7 205.2L183.3 204.6L182.5 203.0Z","M219.9 160.2L221.8 164.7L222.6 170.1L213.9 170.3L213.6 170.0L216.9 165.7Z","M158.1 197.2L162.8 196.9L162.4 202.1L164.1 207.9L162.7 208.4L161.0 208.2L158.8 206.0L157.7 201.6Z","M150.2 197.4L150.6 202.6L149.4 206.2L146.9 208.3L144.3 207.9L145.7 202.6L145.4 197.1Z","M99.5 102.9L101.6 103.9L101.0 106.5L101.8 109.7L105.2 114.6L101.4 116.1L96.2 109.3Z","M207.2 102.8L210.5 109.3L205.6 116.1L201.5 114.5L204.7 109.6L205.2 107.0L204.7 104.1Z","M161.4 85.8L172.0 83.0L178.5 82.5L186.1 82.8L186.1 82.3L176.9 80.4L173.3 80.4L170.0 81.2L168.9 80.5L168.9 78.0L168.3 78.0L164.2 81.5Z","M143.8 84.7L140.9 80.3L136.8 76.8L136.2 76.8L136.3 79.3L135.2 80.1L131.8 79.3L128.3 79.3L119.2 81.1L119.2 81.6L128.8 81.5L134.3 82.1Z","M145.2 131.1L144.6 129.2L144.8 127.2L143.0 127.4L140.5 129.4L136.9 130.6L131.2 130.2L123.5 128.3L124.0 129.3L127.0 131.4L133.3 133.6L139.1 133.5Z","M131.0 193.4L134.2 194.6L133.3 197.7L133.2 202.4L134.9 207.6L133.4 208.4L131.8 208.2L130.2 206.9L128.5 203.0L128.6 197.5L129.7 194.8Z","M165.0 196.3L166.2 196.2L173.2 202.5L172.0 206.2L169.9 208.2L168.4 208.4L167.1 208.0L165.0 205.4L164.2 201.9L164.3 198.2Z","M144.5 85.3L138.3 83.1L132.1 81.9L116.0 81.9L127.6 79.1L131.3 79.0L135.3 79.8L136.2 79.0L135.7 76.0L141.5 80.7Z","M160.6 86.5L163.6 81.8L169.3 77.2L168.9 80.1L169.6 80.9L173.3 80.2L178.0 80.3L189.0 83.1L173.1 83.1L166.6 84.3Z","M175.9 84.7L182.4 84.5L192.5 85.4L198.5 91.0L186.8 92.4L181.5 87.4Z","M136.1 195.1L143.6 196.9L144.0 199.8L143.6 204.2L142.4 206.7L140.6 208.2L139.0 208.4L137.6 207.9L135.5 204.9L134.8 199.5Z","M196.3 182.6L196.1 195.4L188.9 194.1L182.5 190.7L193.8 183.0Z","M195.3 147.0L189.0 148.2L182.7 151.4L190.3 160.6L191.0 160.6L194.2 157.3Z","M133.5 84.0L129.1 85.2L125.8 86.7L122.6 89.0L119.4 92.3L108.5 90.9L116.5 83.8L128.5 83.5Z","M100.1 119.7L103.8 116.9L107.1 116.7L111.5 121.0L117.8 125.3L121.5 129.7L125.4 132.7L118.6 129.9L115.9 128.3L115.3 127.2L114.3 127.1L111.3 128.7L107.5 132.9L107.8 130.0L109.2 126.8L109.0 125.8L107.8 125.1L105.6 125.5L100.3 129.3L101.8 126.2L107.0 122.2L107.7 120.5L105.7 119.4Z","M206.8 119.8L202.0 119.2L200.2 119.6L198.9 120.6L199.8 122.2L204.8 126.1L206.4 129.3L201.7 125.9L198.8 125.1L197.7 125.8L197.5 126.8L198.8 129.7L199.2 132.8L195.0 128.3L193.2 127.3L191.6 127.1L190.5 128.7L182.5 132.7L178.4 133.9L182.3 131.7L187.4 126.6L194.2 122.2L199.8 116.7L203.3 116.9Z","M152.8 123.9L155.1 124.5L157.1 125.8L159.2 128.8L157.3 133.7L153.5 139.4L150.2 135.7L146.6 129.3L146.7 127.9L148.5 125.8L150.0 124.7Z","M145.9 124.7L146.4 125.2L148.6 123.3L151.5 122.2L153.8 122.0L155.9 122.7L159.1 125.0L160.6 126.9L161.0 128.2L160.7 131.0L163.7 132.5L167.6 133.6L171.9 133.7L174.9 133.1L179.0 131.5L181.3 129.9L181.3 129.4L175.2 130.7L170.3 130.8L166.9 129.5L164.3 127.4L162.3 127.3L157.4 119.4L153.6 115.6L150.6 117.7Z","M202.0 180.0L211.5 191.2L204.8 194.4L198.6 195.4L198.5 181.6Z","M223.1 142.0L221.9 145.6L220.2 147.2L217.7 148.3L209.1 149.0L198.8 148.2L198.4 142.7L199.1 142.3L218.4 142.8Z","M83.6 141.6L88.8 142.4L108.2 142.1L108.0 147.8L97.3 148.6L89.3 148.0L86.5 146.9L84.7 145.1Z","M196.1 146.6L196.3 162.2L192.5 163.4L182.2 151.5L188.7 148.0Z","M180.8 153.5L180.1 153.5L178.4 155.2L175.0 160.1L173.2 164.7L172.5 170.1L178.5 170.1L188.4 163.0L188.4 162.4Z","M222.5 172.3L221.7 177.8L220.0 181.9L216.9 186.5L213.4 189.9L203.8 178.8L211.7 172.3Z","M172.1 172.5L188.1 172.3L188.8 174.7L190.8 177.8L180.6 189.3L177.7 186.4L175.3 182.9L172.9 177.4Z","M190.8 164.7L188.8 167.6L188.1 170.2L172.1 170.1L172.6 166.0L174.3 160.9L177.1 156.3L180.4 152.9Z","M183.1 128.7L179.9 131.1L175.7 133.1L171.3 133.9L166.5 133.6L163.1 132.5L160.5 131.0L160.6 127.4L157.7 124.0L154.4 122.4L152.0 122.3L148.8 123.4L145.9 126.0L144.8 128.3L145.4 131.3L140.6 133.4L134.8 133.9L128.9 132.5L125.5 130.7L122.0 127.5L132.1 130.1L136.8 130.3L139.6 129.6L142.9 127.2L144.5 126.8L149.3 119.0L152.0 116.1L153.5 115.4L156.9 118.3L162.3 127.1L164.3 127.2L168.5 130.1L170.3 130.6L175.0 130.4Z","M211.2 120.2L209.6 120.1L209.9 121.5L209.1 122.5L203.1 121.5L207.7 126.8L209.4 132.3L208.7 133.0L207.7 132.8L200.5 127.8L201.3 131.5L201.2 135.2L200.0 136.6L197.9 135.2L198.4 140.3L216.4 140.8L216.4 135.1L215.4 128.6L213.5 123.6Z","M160.2 152.0L158.5 151.8L155.7 152.7L146.5 157.1L145.1 158.4L144.6 162.2L148.7 162.4L146.7 178.6L156.9 177.9L156.3 173.2L156.5 165.4L157.9 159.1L160.5 153.1Z","M111.0 131.5L113.9 129.3L121.6 133.4L129.3 136.3L140.8 139.0L151.1 139.9L152.9 141.3L154.2 141.2L155.3 140.0L165.1 139.2L175.0 137.2L170.6 140.5L166.4 144.5L158.8 145.1L145.4 144.8L131.6 142.6L118.6 138.5L111.4 135.1Z","M86.8 124.5L85.0 127.8L83.7 132.5L83.5 135.6L84.3 139.5L88.6 140.5L108.6 140.1L108.9 135.1L106.6 136.6L105.8 136.0L105.4 134.8L105.6 130.8L106.3 127.9L105.4 128.0L98.6 133.0L97.2 132.2L98.9 126.9L103.6 121.5L97.5 122.5L96.8 121.6L97.3 119.7L94.4 119.8L89.9 121.5Z","M136.0 74.1L145.0 72.0L156.6 71.6L164.8 72.5L171.5 74.4L167.7 76.0L162.6 80.3L160.1 83.6L157.7 88.3L153.0 93.0L147.6 87.8L145.5 83.3L142.5 79.1L139.7 76.5Z","M193.7 142.4L196.4 142.3L196.7 144.5L191.1 145.4L186.7 146.8L181.6 149.6L177.0 153.5L173.1 159.2L170.7 165.9L170.3 172.5L172.1 180.7L176.3 187.6L181.6 192.3L187.9 195.6L196.3 197.2L204.1 196.4L211.9 193.2L215.3 190.7L219.2 186.5L221.2 183.5L223.5 177.9L224.5 170.1L223.5 164.0L220.9 158.0L222.0 154.9L225.1 160.3L226.8 166.5L227.0 173.6L226.1 178.6L223.9 184.1L221.3 188.0L217.4 192.2L213.0 195.4L207.9 197.8L202.0 199.3L195.2 199.6L191.1 199.0L185.3 197.1L180.3 194.3L174.9 189.6L172.1 185.8L169.6 180.7L168.0 174.7L167.8 169.8L168.7 163.8L170.4 159.2L173.8 153.8L177.7 149.6L182.5 146.2L186.7 144.2Z","M159.8 151.5L160.8 152.8L157.7 160.6L156.5 168.0L156.9 176.4L159.1 184.7L158.5 185.8L156.2 187.6L150.8 188.5L148.5 188.4L146.8 187.5L146.1 185.8L146.5 177.9L148.5 162.4L144.5 162.5L144.6 158.9L145.4 157.7L147.8 156.2L156.5 152.1Z","M86.3 124.7L90.0 121.1L94.2 119.6L97.9 119.5L97.2 121.1L97.7 122.3L104.5 121.2L99.5 126.5L98.2 129.0L97.5 132.3L98.7 132.7L106.8 127.1L105.7 131.6L105.8 135.1L106.4 136.3L107.2 136.3L109.3 134.1L108.8 140.2L88.2 140.7L84.2 139.8L83.3 138.6L83.5 132.5L84.6 128.2Z","M202.4 121.6L203.6 121.1L209.0 122.3L209.6 121.7L209.1 119.8L211.7 119.8L214.7 120.5L218.2 122.6L220.7 125.8L222.3 129.3L223.2 133.7L223.3 139.3L221.9 140.3L218.4 141.0L203.7 140.5L198.2 140.8L197.7 134.3L199.5 136.3L200.6 136.0L200.9 134.9L200.9 131.1L199.9 127.1L207.8 132.5L209.2 132.2L208.5 129.2L207.0 126.1Z","M221.7 148.5L220.5 153.2L217.8 160.1L214.7 165.5L210.6 170.7L205.5 175.3L200.2 178.7L193.9 181.2L190.5 181.5L194.4 175.3L197.3 168.1L198.8 160.5L198.9 150.3L216.1 150.7L219.7 149.7Z","M85.1 148.3L86.7 149.2L92.5 150.4L107.8 149.8L107.9 159.7L109.2 167.0L111.8 174.5L116.0 181.4L112.0 180.9L107.4 179.2L102.4 176.1L96.6 171.1L93.0 166.8L89.7 161.6L86.8 154.8Z","M122.1 92.3L122.1 92.9L129.5 94.9L146.2 100.9L152.2 102.1L156.0 102.0L159.8 101.2L176.0 95.3L184.3 93.0L183.0 91.1L179.4 88.5L175.4 86.7L171.7 86.0L166.4 86.4L161.4 88.3L157.6 91.0L153.1 96.5L149.9 92.3L146.7 89.5L142.2 87.1L138.4 86.1L133.4 86.1L129.5 87.2L125.0 89.6Z","M121.4 92.8L124.1 90.1L128.6 87.3L133.5 85.9L137.4 85.8L142.4 87.0L145.7 88.6L148.5 90.7L152.8 95.9L153.4 95.9L157.7 90.7L161.2 88.2L166.5 86.1L171.7 85.8L178.5 87.8L182.0 90.1L184.8 93.0L176.0 95.6L159.0 101.6L152.1 102.3L146.7 101.3L132.3 96.0Z","M187.9 97.8L180.1 99.8L165.6 105.1L168.2 109.0L168.5 112.8L167.1 116.0L163.6 118.4L163.5 119.1L166.4 124.5L166.2 126.1L167.0 126.9L170.6 128.6L174.8 128.5L179.7 127.5L186.3 124.6L188.9 119.7L190.7 111.9L190.3 105.0Z","M118.4 97.7L116.0 104.1L115.5 111.0L116.4 117.1L119.1 123.4L124.7 126.2L131.0 127.9L137.1 128.2L140.6 126.6L140.2 124.7L143.3 118.5L140.8 117.1L139.0 115.0L138.3 113.2L138.2 110.5L139.0 108.1L141.2 105.1L126.8 99.8Z","M105.7 96.5L113.7 96.6L122.6 98.3L146.1 106.9L147.4 109.0L147.3 112.4L140.5 124.5L141.2 126.2L138.9 128.0L136.4 128.6L129.0 127.8L124.0 126.2L119.4 124.1L112.5 119.4L106.6 113.3L103.3 108.3L103.0 105.4L103.6 104.2L107.0 103.6L108.5 101.6L107.9 98.7Z","M200.8 96.6L198.7 99.0L198.1 101.3L199.5 103.5L202.9 104.7L203.4 105.8L203.0 108.5L199.3 114.3L193.5 120.3L186.0 125.3L177.8 128.2L170.4 128.8L168.4 128.1L165.7 126.0L166.2 124.5L159.7 112.4L159.5 108.8L160.8 106.8L184.3 98.3L193.3 96.6Z","M115.2 169.7L121.9 173.3L130.4 176.4L137.7 177.9L144.5 178.5L146.2 164.0L143.8 164.5L142.5 163.3L142.6 158.7L143.1 157.6L145.4 155.4L154.9 150.8L158.6 149.7L161.9 150.4L164.0 146.8L151.0 147.1L137.3 145.7L123.7 142.4L111.5 137.6L112.1 157.4L113.2 163.8Z","M110.9 136.9L123.5 142.1L137.4 145.5L149.6 146.8L164.7 146.5L161.9 150.8L159.9 150.0L156.9 150.4L145.2 155.9L143.1 158.2L142.6 161.9L143.3 164.0L146.6 164.0L144.4 182.2L144.4 185.9L145.3 188.3L148.3 190.0L151.5 190.0L157.0 189.0L159.9 186.8L164.5 194.7L156.9 195.6L150.2 195.6L140.4 194.3L134.7 192.8L127.5 190.0L116.5 183.5L118.1 182.3L118.3 181.2L115.0 176.3L112.4 171.1L110.4 164.7L109.7 160.2L109.5 151.2Z","M105.4 83.8L105.4 85.3L112.7 84.4L105.8 91.0L98.2 91.5L96.3 93.2L96.2 98.0L98.0 102.0L94.1 109.7L91.3 118.5L87.8 120.5L85.7 122.6L84.2 124.8L82.5 129.2L81.5 135.5L82.5 146.1L84.3 153.4L86.8 159.9L91.2 167.6L95.3 172.5L103.3 179.1L109.2 182.0L113.2 183.1L119.7 187.8L129.1 192.7L127.1 196.4L126.7 201.6L127.7 206.2L129.8 209.0L132.0 210.1L134.3 210.0L136.2 208.9L138.4 210.1L140.9 210.0L142.6 208.9L145.1 210.1L147.9 209.8L150.1 208.2L151.7 205.2L152.3 202.5L152.1 197.6L156.2 197.4L156.0 202.5L156.7 205.5L158.3 208.2L160.8 210.0L163.3 210.1L165.5 208.9L167.2 210.0L169.8 210.1L172.1 208.9L174.3 210.1L176.4 210.1L178.5 209.0L180.5 206.6L185.4 208.4L191.1 209.7L202.8 209.8L211.5 207.7L217.7 204.9L224.0 200.6L228.8 196.0L233.7 188.9L236.7 181.5L238.2 173.2L237.9 164.5L235.9 157.0L233.3 151.5L229.6 146.1L224.9 141.3L225.1 133.5L223.3 126.4L220.7 122.3L218.8 120.4L215.5 118.5L212.5 109.0L208.7 101.6L209.9 100.1L210.6 97.2L210.5 93.7L209.6 92.1L208.2 91.5L201.2 91.1L196.3 86.3L199.6 86.5L200.1 86.0L199.9 85.1L190.9 81.8L184.7 77.9L178.9 74.9L171.1 72.1L159.1 69.9L147.9 69.9L137.6 71.7L128.3 74.8L120.5 78.9Z","M105.4 83.8L105.0 84.9L105.6 85.4L111.6 84.4L112.2 84.7L105.8 90.9L98.1 91.5L96.6 92.7L96.0 94.5L96.1 97.7L97.9 102.0L94.0 109.8L91.3 118.4L88.4 120.1L86.1 122.2L83.2 126.9L81.5 132.4L81.5 142.3L83.9 152.0L86.9 160.3L90.5 166.7L95.3 172.6L99.0 176.0L104.0 179.5L108.5 181.7L113.4 183.3L119.2 187.6L128.9 192.7L126.9 197.2L126.7 202.3L127.6 206.1L130.0 209.3L131.7 210.2L147.4 210.2L150.4 207.9L151.7 205.4L152.4 202.0L152.2 197.7L155.9 197.5L155.9 202.0L156.9 206.0L157.9 207.9L161.0 210.2L176.8 210.2L180.6 206.7L185.7 208.6L192.5 210.2L202.3 210.2L210.3 208.2L217.1 205.3L222.5 201.9L228.1 196.8L232.4 191.2L236.5 182.4L238.3 175.1L238.3 165.9L236.7 159.4L234.3 153.2L230.7 147.3L225.1 141.2L225.2 133.9L223.2 126.0L219.7 121.1L215.6 118.5L212.9 110.0L209.0 102.0L210.6 97.4L210.6 94.1L209.4 92.0L207.5 91.4L201.2 91.0L196.7 86.5L197.0 86.1L199.4 86.6L200.1 86.0L199.8 85.0L190.9 81.8L185.7 78.3L179.2 75.1L171.2 72.1L159.9 69.7L146.8 69.7L138.3 71.4L129.3 74.4L120.6 78.8Z"];
 const clamp=v=>Math.max(0,Math.min(1,v));
+// decorative screen (diamond openings) cut at both sides of the logo
+const SCREEN=[];for(const[c,x]of[47,65,255,273].entries())for(let y=66+(c%2)*9;y<=214;y+=18)SCREEN.push(`M${x} ${y-8}L${x+7} ${y}L${x} ${y+8}L${x-7} ${y}Z`);
+LOGO.unshift(...SCREEN);
+const probe=document.createElementNS("http://www.w3.org/2000/svg","path");
+const lens=LOGO.map(d=>{probe.setAttribute("d",d);return probe.getTotalLength()+12});
+const all=lens.reduce((n,l)=>n+l,0);
+// tiny 3D: y is up; every scene can be turned a full circle and tilted
+const cam={a:0,b:0,cy:135,z:1};
+const look=(a,b,cy,z=1)=>{cam.z=z;cam.a=a+orbit.turn;cam.b=Math.max(.2,Math.min(1.4,b+orbit.tilt));cam.cy=cy};
+const rot=(x,y,z)=>{const c=Math.cos(cam.a),s=Math.sin(cam.a),X=x*c+z*s,Z=z*c-x*s,d=Math.cos(cam.b),e=Math.sin(cam.b);return[X,y*d-Z*e,y*e+Z*d]};
+const P=(x,y,z)=>{const r=rot(x,y,z);return[160+r[0]*cam.z,cam.cy-r[1]*cam.z]};
+const depth=(x,y,z)=>rot(x,y,z)[2];
+const pts=v=>v.map(q=>P(...q).map(n=>n.toFixed(1)).join(",")).join(" ");
+const face=(v,n,c,x="")=>{const r=rot(...n);if(r[2]<=.001)return"";const l=.55+.5*Math.max(0,-.4*r[0]+.6*r[1]+.7*r[2]);
+ const col=`rgb(${c.map(k=>Math.min(255,Math.round(k*l)))})`;return`<polygon points="${pts(v)}" fill="${col}" stroke="${col}" stroke-width=".6" stroke-linejoin="round" ${x}/>`};
+const block3=(a,b,c,d,e,f,col,x="")=>face([[a,d,e],[b,d,e],[b,d,f],[a,d,f]],[0,1,0],col,x)+face([[a,c,e],[b,c,e],[b,c,f],[a,c,f]],[0,-1,0],col,x)
+ +face([[a,c,f],[b,c,f],[b,d,f],[a,d,f]],[0,0,1],col,x)+face([[a,c,e],[b,c,e],[b,d,e],[a,d,e]],[0,0,-1],col,x)
+ +face([[b,c,e],[b,c,f],[b,d,f],[b,d,e]],[1,0,0],col,x)+face([[a,c,e],[a,c,f],[a,d,f],[a,d,e]],[-1,0,0],col,x);
+// cylinder along "x" or "y", starting at (x,y,z)
+const cyl=(ax,x,y,z,r,len,col,N=24)=>{const at=(i,t)=>{const g=i*2*Math.PI/N,c=Math.cos(g)*r,s=Math.sin(g)*r;return ax==="x"?[x+t,y+c,z+s]:[x+c,y+t,z+s]};
+ let out="";for(let i=0;i<N;i++){const g=(i+.5)*2*Math.PI/N,n=ax==="x"?[0,Math.cos(g),Math.sin(g)]:[Math.cos(g),0,Math.sin(g)];out+=face([at(i,0),at(i+1,0),at(i+1,len),at(i,len)],n,col)}
+ const ring=t=>[...Array(N).keys()].map(i=>at(i,t)),u=ax==="x"?[1,0,0]:[0,1,0];
+ return out+face(ring(len),u,col)+face(ring(0),u.map(v=>-v),col)};
+const line3=(v,w,c,x="")=>line("M"+v.map(q=>P(...q).map(n=>n.toFixed(1)).join(" ")).join("L"),w,c,`stroke-linecap="round" stroke-linejoin="round" ${x}`);
+// flat artwork (u,v) laid on the horizontal surface at height y, with (u0,v0) at the middle
+const onTop=(y,u0,v0,inner)=>{const o=P(-u0,y,-v0),a=P(1-u0,y,-v0),b=P(-u0,y,1-v0);return`<g transform="matrix(${a[0]-o[0]} ${a[1]-o[1]} ${b[0]-o[0]} ${b[1]-o[1]} ${o[0]} ${o[1]})">${inner}</g>`};
+const label=t=>`<text x="40" y="268" font-size="13" fill="${ink}">${t}</text>`;
+const STEEL=[196,202,210],DARK=[70,60,56],TOOL=[150,158,168],ORANGE=[232,86,31],BRASS=[240,190,60],FRAME=[122,99,87];
+// waterjet part: a 12-tooth gear with a bore, as closed point lists on the plate (x, z)
+const closed=q=>({q,len:q.slice(1).reduce((n,b,i)=>n+Math.hypot(b[0]-q[i][0],b[1]-q[i][1]),0)});
+const polar=(r,a)=>[+(r*Math.cos(a)).toFixed(2),+(r*Math.sin(a)).toFixed(2)];
+const teeth=[];for(let i=0;i<12;i++){const a=i*Math.PI/6;teeth.push(polar(39,a),polar(50,a+.09),polar(50,a+.24),polar(39,a+.33))}teeth.push(teeth[0]);
+const GEAR=closed(teeth),BORE=closed([...Array(25).keys()].map(i=>polar(14,i*Math.PI/12)));
+let vase={key:"",done:[]};
+// the printer takes turns between two jobs: the name (0) and the vase (1)
+let printJob=1;
+// printer frame around a part, with the nozzle at (x,y,z)
+const printer=(body,[x,y,z],text)=>{const head=cyl("y",x,y+1,z,1.5,5,BRASS,8)+cyl("y",x,y+6,z,5,5,BRASS,10)+block3(x-12,x+12,y+11,y+30,z-11,z+11,FRAME);
+ const posts=[[-126,-58],[126,-58],[-126,58],[126,58]].map(([a,b])=>[depth(a,0,b),cyl("y",a,-60,b,4,160,STEEL,10)]);
+ return block3(-134,134,-74,-60,-68,68,DARK)+posts.filter(q=>q[0]<0).map(q=>q[1]).join("")+body+head+block3(-130,130,y+32,y+38,z-4,z+4,STEEL)
+  +posts.filter(q=>q[0]>=0).map(q=>q[1]).join("")+label(text)};
+// SRIDHAR as raised letters on a base plate
+const NAME=[..."SRIDHAR"].flatMap((ch,i)=>FONT[ch].map(st=>st.split(" ").map(v=>{const[x,y]=v.split(",");return[-111+i*33+x*24,-24+y*48]})));
+const nameLen=NAME.reduce((n,q)=>n+q.slice(1).reduce((m,b,i)=>m+Math.hypot(b[0]-q[i][0],b[1]-q[i][1]),0),0);
+const namePrint=p=>{look(-.3,.85,140,.92);const N=16,h=2.2,base=clamp(p/.12),done=clamp((p-.12)/.88)*N,n=Math.min(N,Math.floor(done)),f=done-n,y0=-52;
+ let body=block3(-120,120,-60,-60+8*base,-36,36,[108,92,84]),tip=[-111,-60+8*base,-24];
+ const layer=(i,part)=>{const y=y0+(i+1)*h;let left=nameLen*part,edge="",bead="";
+  for(const q of NAME){if(left<=0)break;const v=[[q[0][0],y,q[0][1]]];
+   for(let k=1;k<q.length&&left>0;k++){const a=q[k-1],b=q[k],l=Math.hypot(b[0]-a[0],b[1]-a[1]),t=clamp(left/l);left-=l;v.push([a[0]+(b[0]-a[0])*t,y,a[1]+(b[1]-a[1])*t])}
+   if(part<1)tip=v[v.length-1];
+   edge+=line3(v,7.5,"#8f300a");bead+=line3(v,5.6,i===N-1?"#ff9a55":i%2?"#d8521a":"#ee6a26")}
+  return edge+bead};
+ for(let i=0;i<n;i++)body+=layer(i,1);
+ if(n<N){if(f>0)body+=layer(n,f)}else tip=[111,y0+N*h,24];if(p>=1)tip=[100,y0+N*h+52,-56]; // park the head clear of the finished name
+ 
+ return printer(body,tip,p>=1?"Name printed":n<1&&!f?"Printing base plate":`Layer ${Math.min(N,n+1)} / ${N}`)};
 const scenes=[
- p=>{const L=probe.getTotalLength(),q=probe.getPointAtLength(L*p),a=p<1?p*9000:0;
-  return `<rect x="40" y="60" width="240" height="160" rx="4" fill="#f4d3c1"/>`
-  +line(PART,2,"#b9856c",'stroke-dasharray="5 5"')
-  +line(PART,7,"#fff",`pathLength="1" stroke-dasharray="${p} 1"`)+line(PART,2,C,`pathLength="1" stroke-dasharray="${p} 1"`)
-  +`<g transform="translate(${q.x} ${q.y}) rotate(${a})"><circle r="15" fill="#fff" stroke="${ink}" stroke-width="2"/>${line("M-15 0H15M0-15V15",3,ink)}<circle r="4" fill="${C}"/></g>`
-  +`<text x="40" y="250" font-size="13" fill="${ink}">G01  X${Math.round(q.x)}  Y${Math.round(280-q.y)}  F250</text>`},
+ p=>{look(-.4,.85,128);let left=total*p,done="",x=at[0],y=at[1],cutting=false;
+  for(const m of moves){const q=clamp(left/m.w);left-=m.w;x=m.a[0]+(m.b[0]-m.a[0])*q;y=m.a[1]+(m.b[1]-m.a[1])*q;cutting=m.cut;
+   if(m.cut)done+=`M${m.a[0]} ${m.a[1]}L${x} ${y}`;if(q<1)break}
+  const guide=moves.filter(m=>m.cut).map(m=>`M${m.a}L${m.b}`).join(""),round='stroke-linecap="round" stroke-linejoin="round"';
+  let s=block3(-112,112,-34,0,-66,66,STEEL)+onTop(0,160,136,line(guide,1,"#6b737c",'stroke-dasharray="3 4" opacity=".7"')+(done?line(done,15,"#3f464e",round):""));
+  if(done)s+=onTop(-4,160,136,line(done,9,"#8d959e",round)+line(done,2,"#e9edf0",round));
+  if(p<1){const X=x-160,Z=y-136,h=cutting?0:14;
+   if(cutting)for(let i=0;i<8;i++){const t=(p*60+i/8)%1,g=i*2.3+p*25,l=8+24*t;
+     s+=line3([[X+Math.cos(g)*l,18*t*(1-t)*3,Z+Math.sin(g)*l],[X+Math.cos(g)*(l+5),18*t*(1-t)*3+2,Z+Math.sin(g)*(l+5)]],1.8,i%2?"#7d858e":C)}
+   s+=cyl("y",X,h,Z,7,40,TOOL,16);
+   for(let k=0;k<3;k++){const v=[];for(let j=0;j<=10;j++){const g=p*300+k*2.1+j*.28;if(depth(Math.cos(g),0,Math.sin(g))>0)v.push([X+7*Math.cos(g),h+3+j*3.4,Z+7*Math.sin(g)])}if(v.length>1)s+=line3(v,1.4,"#3f464e")}
+   s+=cyl("y",X,h+40,Z,12,16,STEEL,18)+cyl("y",X,h+56,Z,16,9,DARK,18)}
+  return s+label(p>=1?"Engraving complete":`${cutting?"G01":"G00"}  X${Math.round(x)}  Y${Math.round(280-y)}  ${cutting?"Z-2.0  F250":"Z5.0"}`)},
  // lathe: three turning passes on a bar, X is diameter in mm, Z0 is the right face (2px = 1mm)
- p=>{const FACE=270,CY=130,R=60,cuts=[[50,120],[40,120],[30,60]],k=Math.min(2,Math.floor(p*3)),f=p>=1?1:p*3-k,[r,len]=cuts[k];
-  const cutting=f<.75,done=clamp(f/.75),back=clamp((f-.75)/.25),z=len*done;
-  const made=cuts.slice(0,k).concat([[r,z]]),xs=[...new Set([70,FACE,...made.map(c=>FACE-c[1])])].sort((a,b)=>a-b);
-  let s="";for(let i=0;i<xs.length-1;i++){const a=xs[i],b=xs[i+1],rr=Math.min(R,...made.filter(c=>FACE-c[1]<=a+.01).map(c=>c[0]));
-   s+=`<rect x="${a}" y="${CY-rr}" width="${b-a}" height="${2*rr}" fill="${rr<R?"#ff8a3d":"#b9856c"}" stroke="${ink}" stroke-width="1.2"/>`}
-  for(let i=0;i<3;i++){const y=CY-24+((p*900+i*16)%48);s+=line(`M72 ${y}H${FACE-2}`,1,"#fff",'opacity=".35"')}
-  const tx=cutting?FACE-z:FACE-len+(len+14)*back,ty=cutting?CY-r:CY-r-20*Math.sin(Math.PI*Math.min(1,back*1.1))-6*back;
-  s+=`<rect x="30" y="${CY-78}" width="40" height="156" rx="6" fill="${ink}"/><rect x="70" y="${CY-72}" width="14" height="20" fill="#7a6357"/><rect x="70" y="${CY+52}" width="14" height="20" fill="#7a6357"/>`
-   +line(`M20 ${CY}H300`,1,ink,'stroke-dasharray="12 4 3 4" opacity=".6"')
-   +`<g transform="translate(${tx} ${ty})"><path d="M0 0L12-14H26V-52H4V-18Z" fill="#7a6357"/><path d="M0 0L5-13L14-10Z" fill="#ffd23f" stroke="${ink}"/></g>`;
-  if(cutting&&done>.02&&done<1)s+=line(`M${tx-3} ${ty-3}q-14-8-8-20q10-6 10 6`,2,C);
-  return s+`<text x="40" y="236" font-size="13" fill="${ink}">G96  S180  M03   (pass ${k+1} of 3)</text>`
-   +`<text x="40" y="256" font-size="13" fill="${ink}">${cutting?`G01  X${(r).toFixed(1)}  Z-${(z/2).toFixed(1)}  F0.2`:`G00  X${(r+4).toFixed(1)}  Z2.0`}</text>`},
- // abrasive waterjet, side view: the jet passes through a thick plate into the catcher tank
- p=>{const x=60+200*p,on=p<1,w=p*7000;let s=`<rect x="30" y="168" width="260" height="56" fill="#8ecae6" opacity=".55"/>`+line("M30 150V224H290V150",4,ink);
-  s+=`<rect x="50" y="130" width="220" height="34" fill="#b9856c" stroke="${ink}" stroke-width="1.5"/>`;
-  s+=`<rect x="60" y="130" width="${x-60}" height="34" fill="#ff8a3d" opacity=".35"/>`+line(`M60 131H${x}M60 163H${x}`,1,ink,'opacity=".3"')+line(`M${x} 130V164`,3,"#fff");
-  if(on){s+=line(`M${x} 96V205`,3,"#1d8fd1",`stroke-dasharray="9 3" stroke-dashoffset="${-w/8}"`);
-   for(let i=0;i<8;i++){const t=(p*40+i/8)%1,d=i%2?1:-1;
-    s+=`<circle cx="${x+d*(4+22*t)}" cy="${128-26*t+30*t*t}" r="${2.4*(1-t)+.6}" fill="#1d8fd1"/><circle cx="${x+d*(3+14*t)}" cy="${170+38*t}" r="${2*(1-t)+.5}" fill="#1d8fd1"/>`}}
-  s+=line("M40 42H280",5,ink)+`<g transform="translate(${x} 0)"><rect x="-18" y="36" width="36" height="28" rx="4" fill="#7a6357"/><path d="M-9 64H9L5 92H-5Z" fill="${ink}"/><rect x="-2.5" y="92" width="5" height="6" fill="#ffd23f"/></g>`;
-  return s+`<text x="40" y="256" font-size="13" fill="${ink}">Waterjet + abrasive   X${(x-60).toFixed(1)}  F120</text>`},
- // laser, top view: two holes first, then the outline, so the part stays put until the end
- p=>{const cut=[["M128 140a18 18 0 1 0 -36 0a18 18 0 1 0 36 0",0,.2],["M228 140a18 18 0 1 0 -36 0a18 18 0 1 0 36 0",.2,.4],["M60 140Q60 85 115 90L160 105L205 90Q260 85 260 140Q260 195 205 190L160 175L115 190Q60 195 60 140Z",.4,1]];
-  let s=`<rect x="36" y="56" width="248" height="168" rx="4" fill="#5b4a42"/>`,head=null;
-  for(const [d,a,b] of cut){const q=clamp((p-a)/(b-a));if(!q)continue;
-   s+=line(d,6,"#ff8a3d",`pathLength="1" stroke-dasharray="${q} 1" opacity=".4"`)+line(d,2,"#ffd23f",`pathLength="1" stroke-dasharray="${q} 1"`);
-   if(q<1){probe.setAttribute("d",d);head=probe.getPointAtLength(probe.getTotalLength()*q);probe.setAttribute("d",PART)}}
-  if(head){for(let i=0;i<9;i++){const t=(p*55+i/9)%1,g=i*2.4+p*30,l=6+26*t;
-     s+=line(`M${head.x+Math.cos(g)*l} ${head.y+Math.sin(g)*l}l${Math.cos(g)*6*(1-t)} ${Math.sin(g)*6*(1-t)}`,1.6,i%3?"#ffd23f":"#fff")}
-   s+=`<circle cx="${head.x}" cy="${head.y}" r="12" fill="#ff3b1f" opacity=".3"/><circle cx="${head.x}" cy="${head.y}" r="4" fill="#fff"/><circle cx="${head.x}" cy="${head.y}" r="20" fill="none" stroke="#c9b8b0" stroke-width="3"/>`}
-  return s+`<text x="40" y="256" font-size="13" fill="${ink}">${head?`Laser cutting   X${Math.round(head.x-36)}  Y${Math.round(224-head.y)}`:"Laser cutting   part complete"}</text>`},
- p=>{const N=16,h=9,done=p*N,n=Math.floor(done),f=done-n;let s="";
-  const w=i=>i<4?170:i<12?90:130;
-  for(let i=0;i<n;i++)s+=`<rect x="${160-w(i)/2}" y="${220-(i+1)*h}" width="${w(i)}" height="${h-1.5}" rx="3" fill="${C}" opacity="${i%2?.75:1}"/>`;
-  let x=160,y=220-N*h;
-  if(n<N){const dir=n%2?1-f:f;x=160-w(n)/2+w(n)*dir;y=220-(n+1)*h;s+=`<rect x="${n%2?x:160-w(n)/2}" y="${y}" width="${w(n)*f}" height="${h-1.5}" rx="3" fill="#ff8a3d"/>`}
-  return s+`<rect x="40" y="220" width="240" height="10" rx="3" fill="${ink}"/>`+line("M40 40H280M40 230V30M280 230V30",4,ink)
-  +`<g transform="translate(${x} ${y})"><path d="M-16-30H16V-12L4-2H-4L-16-12Z" fill="#7a6357"/>${line(`M0-30V${40-y}`,3,"#7a6357")}</g>`
-  +`<text x="40" y="256" font-size="13" fill="${ink}">Layer ${Math.min(N,n+1)} / ${N}</text>`},
- p=>{const d=clamp(p/.55),s=clamp((p-.55)/.35),draw=`pathLength="1" stroke-dasharray="${d} 1"`;
-  const flat=line("M70 190V90H130V130H250V190Z",2.5,C,draw)+line("M70 215H250M70 205V225M250 205V225M45 90V190M35 90H55M35 190H55",1,ink,draw)
-   +`<text x="160" y="232" font-size="12" text-anchor="middle" fill="${ink}" opacity="${d}">180</text>`
-   +`<text x="34" y="140" font-size="12" text-anchor="middle" fill="${ink}" opacity="${d}" transform="rotate(-90 34 140)">100</text>`;
-  const face=(pts,c)=>`<polygon points="${pts}" fill="${c}" stroke="${ink}" stroke-width="1.5" stroke-linejoin="round"/>`;
-  const solid=face("70,90 130,90 180,60 120,60","#ffb27a")+face("130,90 130,130 180,100 180,60","#c8440f")+face("130,130 250,130 300,100 180,100","#ffb27a")
-   +face("250,130 250,190 300,160 300,100","#c8440f")+face("70,190 70,90 130,90 130,130 250,130 250,190","#e8561f");
-  return `<g opacity="${1-s}">${flat}</g><g opacity="${s}" transform="translate(-20 ${10*(1-s)})">${solid}</g>`
-   +`<text x="40" y="258" font-size="13" fill="${ink}">${s?"Extrude → 3D model":"2D sketch and dimensions"}</text>`}];
+ p=>{look(-.45,.42,112,.82);const FACE=270,R=55,cuts=[[46,120],[37,120],[28,60]],k=Math.min(2,Math.floor(p*3)),f=p>=1?1:p*3-k,[r,len]=cuts[k];
+  const cutting=f<.75,done=clamp(f/.75),back=clamp((f-.75)/.25),z=len*done,X=px=>px-170;
+  const made=cuts.slice(0,k).concat([[r,z]]),xs=[...new Set([75,FACE,...made.map(c=>FACE-c[1])])].sort((a,b)=>a-b),parts=[];
+  for(let i=0;i<xs.length-1;i++){const a=xs[i],b=xs[i+1],rr=Math.min(R,...made.filter(c=>FACE-c[1]<=a+.01).map(c=>c[0]));
+   parts.push([depth(X((a+b)/2),0,0),cyl("x",X(a),0,0,rr,b-a,rr<R?[255,138,61]:[185,133,108])])}
+  let chuck=cyl("x",X(30),0,0,70,45,DARK);
+  for(let i=0;i<3;i++){const g=p*120+i*2.094;if(depth(1,0,0)>0||depth(0,Math.cos(g),Math.sin(g))>0){const c=Math.cos(g),s=Math.sin(g);chuck+=line3([[X(75),c*56,s*56],[X(75),c*69,s*69]],9,"#cfd4d9")}}
+  parts.push([depth(X(52),0,0),chuck]);
+  const tx=X(cutting?FACE-z:FACE-len+(len+14)*back),tz=cutting?r:r+22*Math.sin(Math.PI*Math.min(1,back*1.1))+6*back;
+  let tool=block3(tx,tx+22,-7,7,tz+12,tz+58,TOOL)+face([[tx,4,tz],[tx+14,4,tz+9],[tx+5,4,tz+15]],[0,1,0],BRASS)+block3(tx+2,tx+16,-7,3,tz+8,tz+14,BRASS);
+  if(cutting&&done>.02&&done<1)tool+=line3([[tx-2,4,tz],[tx-10,16,tz+4],[tx-4,26,tz+12],[tx+6,20,tz+18]],2,C);
+  parts.push([depth(tx,0,tz+30),tool]);
+  return block3(-145,110,-102,-86,-34,34,FRAME)+block3(-140,-100,-86,-55,-22,22,FRAME)+parts.sort((a,b)=>a[0]-b[0]).map(q=>q[1]).join("")
+   +`<text x="40" y="250" font-size="13" fill="${ink}">G96  S180  M03   (pass ${k+1} of 3)</text>`+label(cutting?`G01  X${r.toFixed(1)}  Z-${(z/2).toFixed(1)}  F0.2`:`G00  X${(r+4).toFixed(1)}  Z2.0`)},
+ // abrasive waterjet: bore first, then the gear outline; the finished gear lifts out of the plate
+ p=>{look(-.5,.62,128,.82);const c=clamp(p/.84),lift=clamp((p-.86)/.14),on=c<1,w=p*7000,total=BORE.len+GEAR.len;
+  let left=total*c,x=0,z=0,trace="";
+  for(const path of [BORE,GEAR]){if(left<=0)break;let d="M"+path.q[0];
+   for(let i=1;i<path.q.length&&left>0;i++){const a=path.q[i-1],b=path.q[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]),t=clamp(left/l);left-=l;x=a[0]+(b[0]-a[0])*t;z=a[1]+(b[1]-a[1])*t;d+=`L${x} ${z}`}
+   trace+=d}
+  let s=block3(-128,128,-86,-78,-70,70,DARK)+block3(-124,124,-78,-40,-66,66,[142,202,230],'opacity=".55"');
+  if(on){s+=line3([[x,-14,z],[x,-60,z]],3,"#1d8fd1",`stroke-dasharray="9 3" stroke-dashoffset="${-w/8}"`);
+   for(let i=0;i<8;i++){const t=(p*40+i/8)%1,g=i*.8;s+=line3([[x+Math.cos(g)*16*t,-40-18*t,z+Math.sin(g)*16*t],[x+Math.cos(g)*17*t,-41-18*t,z+Math.sin(g)*17*t]],3*(1-t)+1,"#1d8fd1")}}
+  s+=block3(-108,108,-14,14,-58,58,[185,133,108]);
+  s+=onTop(14,0,0,(lift?`<path d="M${GEAR.q.join("L")}Z" fill="#2b1a12"/>`:"")+line(trace,3.4,"#fff",'stroke-linejoin="round"')+line(trace,1.2,ink,'stroke-linejoin="round"'));
+  if(lift){const y0=14+34*lift,y1=y0+22,n=GEAR.q.length;
+   const sides=GEAR.q.slice(1).map((b,i)=>{const a=GEAR.q[i],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1;
+    return[depth((a[0]+b[0])/2,y0,(a[1]+b[1])/2),face([[a[0],y0,a[1]],[b[0],y0,b[1]],[b[0],y1,b[1]],[a[0],y1,a[1]]],[dz/l,0,-dx/l],[200,150,120])]});
+   s+=sides.sort((a,b)=>a[0]-b[0]).map(q=>q[1]).join("")+face(GEAR.q.map(q=>[q[0],y1,q[1]]),[0,1,0],[215,165,135])+face(BORE.q.map(q=>[q[0],y1+.5,q[1]]),[0,1,0],[70,45,35])}
+  if(on){s+=line3([[x,14,z],[x,50,z]],3,"#1d8fd1",`stroke-dasharray="9 3" stroke-dashoffset="${-w/8}"`);
+   for(let i=0;i<10;i++){const t=(p*40+i/10)%1,g=i*.63+p*20;s+=line3([[x+Math.cos(g)*20*t,14+28*t*(1-t),z+Math.sin(g)*20*t],[x+Math.cos(g)*22*t,15+28*t*(1-t),z+Math.sin(g)*22*t]],3*(1-t)+1,"#1d8fd1")}
+   s+=cyl("y",x,50,z,4,8,BRASS,12)+cyl("y",x,58,z,9,24,DARK,16)+block3(x-18,x+18,82,108,z-14,z+14,FRAME)+block3(-132,132,108,118,z-7,z+7,STEEL)}
+  return s+label(on?`Waterjet + abrasive   X${(x+108).toFixed(1)}  Y${(58-z).toFixed(1)}`:"Gear cut complete")},
+ // laser: the logo is traced path by path on the sheet
+ p=>{look(-.35,.9,140);let left=all*p,out="",head=null;
+  LOGO.forEach((d,i)=>{const q=clamp(left/lens[i]);left-=lens[i];if(!q)return;
+   if(i<SCREEN.length&&q>=1)out+=`<path d="${d}" fill="#1c100b"/>`;
+   out+=line(d,4,"#ff8a3d",`pathLength="1" stroke-dasharray="${q} 1" opacity=".4"`)+line(d,1.2,"#ffd23f",`pathLength="1" stroke-dasharray="${q} 1"`);
+   if(q<1){probe.setAttribute("d",d);head=probe.getPointAtLength(probe.getTotalLength()*q)}});
+  if(!head)out+=`<image href="images/cadcamtamil-logo.png" x="76.4" y="62" width="167.2" height="156"/>`;
+  let s=block3(-124,124,-12,0,-90,90,[105,86,76])+onTop(0,160,140,out);
+  if(head){const X=head.x-160,Z=head.y-140;
+   for(let i=0;i<9;i++){const t=(p*55+i/9)%1,g=i*2.4+p*30,l=4+18*t,h=30*t*(1-t);
+     s+=line3([[X+Math.cos(g)*l,h,Z+Math.sin(g)*l],[X+Math.cos(g)*(l+5*(1-t)),h+1,Z+Math.sin(g)*(l+5*(1-t))]],1.6,i%3?"#ffd23f":"#fff")}
+   s+=line3([[X,0,Z],[X,34,Z]],3,"#ff3b1f")+line3([[X,0,Z],[X,34,Z]],1,"#fff")+cyl("y",X,34,Z,4,6,BRASS,12)+cyl("y",X,40,Z,9,18,DARK,16)+block3(X-12,X+12,58,74,Z-10,Z+10,STEEL)}
+  return s+label(head?`Laser cutting   X${Math.round(head.x-36)}  Y${Math.round(228-head.y)}`:"Logo and screen complete")},
+ // 3D printer: a twisted vase, one thin wall of constant width, built layer by layer
+ p=>{if(!printJob)return namePrint(p);
+  look(-.55,.5,142,.86);const N=56,h=2.2,S=40,done=p*N,n=Math.min(N,Math.floor(done)),f=done-n;
+  const at=(i,k)=>{const t=i/(N-1),g=k*2*Math.PI/S,r=(34+18*Math.sin(t*4.4+.5))*(1+.1*Math.cos(8*(g-t*1.7)));return[r*Math.cos(g),-58+i*h,r*Math.sin(g)]};
+  // one layer (or the printed part of it): a dark edge, then the bead shaded by the way it faces
+  const layer=(i,part)=>{const v=[...Array(Math.floor(part*S)+1).keys()].map(k=>at(i,k)),bins=["","","",""];
+   for(let k=1;k<v.length;k++){const a=v[k-1],b=v[k],m=rot(a[0]+b[0],0,a[2]+b[2]),l=(-.4*m[0]+.7*m[2])/(Math.hypot(m[0],m[2])||1);
+    bins[Math.max(0,Math.min(3,Math.floor((l+.8)*2.5)))]+="M"+pts([a,b]).replace(" ","L")}
+   return line3(v,3.6,"#8f300a")+bins.map((d,j)=>d?line(d,2.5,["#b9430f","#d8521a","#ee6a26","#ff8f4d"][j],'stroke-linecap="round"'):"").join("")};
+  let body=`<polygon points="${pts([...Array(S).keys()].map(k=>at(0,k)))}" fill="#a8400f"/>`;
+  // finished layers only change when the view does, so keep them
+  const key=cam.a+"|"+cam.b;if(vase.key!==key)vase={key,done:[]};
+  for(let i=0;i<n;i++)body+=vase.done[i]||(vase.done[i]=layer(i,1));
+  let tip=at(N-1,0);
+  if(n<N){if(f>0)body+=layer(n,f);tip=at(n,Math.floor(f*S))}
+  return printer(body,tip,`Layer ${Math.min(N,n+1)} / ${N}`)},
+ // CAD: sketch, tilt to 3D, extrude the flange and boss, pattern the holes, then render and turn
+ p=>{const step=(a,b)=>clamp((p-a)/(b-a)),ease=v=>v*v*(3-2*v);
+  const tilt=ease(step(.28,.42)),h0=22*ease(step(.42,.55)),bh0=34*ease(step(.55,.68)),holes=step(.68,.82),spin=ease(step(.82,1));
+  const X=180,k=Math.max(.25,Math.min(1,1-.5*tilt+orbit.tilt)),cy=135+28*tilt,turn=spin*Math.PI*2+orbit.turn,up=Math.sqrt(1-k*k)/.866,h=h0*up,bh=bh0*up;
+  const oval=(x,y,r,fill,x2="")=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*k}" fill="${fill}" stroke="${ink}" stroke-width="1.2" ${x2}/>`;
+  const wall=(r,y0,y1)=>`<path d="M${X-r} ${y0}A${r} ${r*k} 0 0 0 ${X+r} ${y0}V${y1}A${r} ${r*k} 0 0 1 ${X-r} ${y1}Z" fill="url(#cyl)" stroke="${ink}" stroke-width="1.2"/>`;
+  const at=(i,r,y)=>[X+r*Math.cos(i*Math.PI/3+turn),y+r*k*Math.sin(i*Math.PI/3+turn)];
+  let s=`<defs><linearGradient id="cyl" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#7d5a4c"/><stop offset=".3" stop-color="#ffb27a"/><stop offset=".65" stop-color="#e8561f"/><stop offset="1" stop-color="#8f300a"/></linearGradient><linearGradient id="top" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffd9bd"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs>`;
+  if(p<.42){const d=step(0,.2),fade=1-tilt,draw=`pathLength="1" stroke-dasharray="${d} 1"`;
+   const ring=(x,y,r)=>`M${x+r} ${y}a${r} ${r*k} 0 1 1 ${-2*r} 0a${r} ${r*k} 0 1 1 ${2*r} 0`;
+   if(!h){s+=line(`M${X-94} ${cy}H${X+94}M${X} ${cy-94*k}V${cy+94*k}`,.8,ink,'stroke-dasharray="10 3 2 3" opacity=".5"')
+     +line(ring(X,cy,58),.8,ink,'stroke-dasharray="4 3" opacity=".6"')+line(ring(X,cy,80),2,C,draw)+line(ring(X,cy,34),2,C,draw)+line(ring(X,cy,18),2,C,draw);
+    for(let i=0;i<6;i++){const[x,y]=at(i,58,cy);s+=line(ring(x,y,9),2,C,draw)}}
+   const o=step(.16,.24)*fade;
+   s+=`<g opacity="${o}" font-size="12" fill="${ink}">${line(`M${X-80} 225V240M${X+80} 225V240M${X-80} 236H${X+80}`,1,ink)}<text x="${X}" y="233" text-anchor="middle">Ø160</text>${line(`M${X+41} ${cy-41}L${X+66} 58H${X+100}`,1,ink)}<text x="${X+68}" y="54">6×Ø18</text></g>`}
+  if(h){const top=cy-h;s+=`<ellipse cx="${X}" cy="${cy+12}" rx="92" ry="${92*k}" fill="#000" opacity=".12"/>`+wall(80,top,cy)+oval(X,top,80,"url(#top)")+line(`M${X-76} ${top}a76 ${76*k} 0 0 0 152 0`,1.5,"#fff",'opacity=".8"');
+   for(let i=0;i<6;i++){if(holes*6<=i)break;const[x,y]=at(i,58,top);s+=oval(x,y,9,"#4a2a1c")+line(`M${x-8} ${y+1}a8 ${8*k} 0 0 0 16 0`,2.5,"#c8734a")}
+   if(bh){const t2=top-bh;s+=wall(34,t2,top)+oval(X,t2,34,"url(#top)")+line(`M${X-31} ${t2}a31 ${31*k} 0 0 0 62 0`,1.5,"#fff");
+    if(holes>.05)s+=oval(X,t2,18,"#4a2a1c")+line(`M${X-16} ${t2+2}a16 ${16*k} 0 0 0 32 0`,4,"#c8734a");
+    // keyway in the bore, so the final turn is easy to see
+    if(holes>.05){const c=Math.cos(turn-Math.PI/2),n=Math.sin(turn-Math.PI/2);s+=`<polygon points="${[[15,-5],[25,-5],[25,5],[15,5]].map(([u,v])=>`${X+u*c-v*n},${t2+(u*n+v*c)*k}`).join(" ")}" fill="#4a2a1c"/>`}}}
+  // feature tree, as in a CAD package
+  const tree=[["Sketch1",0],["Extrude1",.42],["Boss",.55],["Hole x6",.68],["Render",.82]];
+  s+=tree.filter(f=>p>=f[1]).map((f,i,l)=>`<text x="10" y="${24+i*17}" font-size="12" fill="${i===l.length-1?"#e8561f":ink}" font-weight="${i===l.length-1?700:400}">▸ ${f[0]}</text>`).join("");
+  const label=p<.28?"2D sketch with dimensions":p<.42?"Switching to 3D view":p<.55?"Extrude  10 mm":p<.68?"Extrude boss  15 mm":p<.82?"Circular pattern: 6 holes":"3D model complete";
+  return s+`<text x="40" y="262" font-size="13" fill="${ink}">${label}</text>`}];
+// drag (mouse or finger) to turn every animation; the slideshow waits meanwhile.
+// Every scene is a 3D model, so it turns properly.
+const orbit={turn:0,tilt:0};let drag=null,held=0;
+stage.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId);stage.style.cursor="grabbing"});
+stage.addEventListener("pointermove",e=>{if(!drag)return;orbit.turn-=(e.clientX-drag[0])*.02;orbit.tilt=Math.max(-.3,Math.min(.5,orbit.tilt+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY]});
+for(const t of ["pointerup","pointercancel","lostpointercapture"])stage.addEventListener(t,()=>{if(drag){drag=null;held=performance.now();stage.style.cursor="grab"}});
 let scene=0,t0=performance.now();const still2=matchMedia("(prefers-reduced-motion: reduce)");
-function pick(i){scene=i;t0=performance.now();tabs.forEach((b,k)=>b.setAttribute("aria-pressed",k===i))}
+function pick(i){if(i===4)printJob^=1;scene=i;t0=performance.now();orbit.turn=orbit.tilt=held=0;stage.style.cursor="grab";stage.style.touchAction="pan-y";tabs.forEach((b,k)=>b.setAttribute("aria-pressed",k===i))}
 tabs.forEach(b=>b.onclick=()=>pick(+b.dataset.s));
-function play(t){let e=t-t0;if(e>7000&&!still2.matches){pick((scene+1)%scenes.length);e=0}
+function play(t){let e=t-t0;if(drag||(held&&t-held<5000)){t0=t-Math.min(e,5500);e=t-t0}if(e>7000&&!still2.matches){pick((scene+1)%scenes.length);e=0}
  stage.innerHTML=scenes[scene](still2.matches?1:clamp(e/5500));requestAnimationFrame(play)}
 pick(0);requestAnimationFrame(play);
 

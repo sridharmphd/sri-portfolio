@@ -40,7 +40,7 @@ h2{font-size:24px;margin:44px 0 16px;color:var(--acc)}
 .btn:first-of-type{background:var(--acc);color:var(--bg)}
 .btn:hover{transform:translateY(-3px)}
 .btn{border-radius:30px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stats.four{grid-template-columns:repeat(4,1fr)}.stats [hidden]{display:none!important}@media(max-width:900px){.stats.four{grid-template-columns:repeat(2,1fr)}}
+.stats a.card{text-decoration:none;color:inherit}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;transition:transform .25s,box-shadow .25s}
 .card:hover{transform:translateY(-4px);box-shadow:0 10px 24px #0002}
 .card{border-radius:20px}
@@ -77,7 +77,7 @@ a{color:var(--acc)}
 .about{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:start}
 .about .photo{aspect-ratio:3/4}
 footer{margin-top:50px;text-align:center;color:var(--mute);font-size:14px}
-@media(max-width:720px){.about{grid-template-columns:1fr}.about .photo{max-width:220px}.stats,.stats.four{grid-template-columns:1fr}}
+@media(max-width:720px){.about{grid-template-columns:1fr}.about .photo{max-width:220px}.stats{grid-template-columns:1fr}}
 .stage svg{display:block;width:100%;max-width:420px;margin:auto;user-select:none}.grid.pairs{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:760px){.grid.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.pairs figcaption{font-size:13px}}.photo.soon{display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;opacity:.6;cursor:default}.spinhint{margin:2px 0 6px;text-align:center;font-size:12px;opacity:.6}
 .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .tabs button{font:600 13px "Segoe UI",sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:5px 12px;cursor:pointer}
@@ -150,9 +150,8 @@ header nav a:last-child{margin-right:40px}
 .brand img{flex:none;width:96px;height:auto}
 .brand p{margin:0}
 @media(max-width:440px){.brand{flex-direction:column;text-align:center}}
-.stats .yt{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
-.stats .yt img{width:72px;height:auto;flex:none}
-.stats .yt span span{display:block}
+.coursepair{display:grid;grid-template-columns:3fr 2fr;gap:12px}@media(max-width:760px){.coursepair{grid-template-columns:1fr}}
+.yt [hidden]{display:none!important}.yt h3{margin:0 0 6px}.yt a{display:block;text-decoration:none;color:inherit}.yt a+a{margin-top:8px;padding-top:8px;border-top:1px solid rgba(128,128,128,.3)}.yt .num{font-size:20px}.yt b{display:block}
 /* About: photo and text end at the same height */
 .about{grid-template-columns:280px 1fr;align-items:stretch}
 .about .photo{aspect-ratio:auto;height:100%;min-height:370px;margin:0}
@@ -199,7 +198,7 @@ const linked=p=>p.replace(/Cad Cam Tamil/g,`<a href="${LINKS.website}" target="_
 let c0=0;const CFIRST=DATA.certifications.map(c=>{const n=c0;c0+=c.certificates.length;return n});
 document.getElementById("top").innerHTML=
 `<div class="hero"><div><h1>${HERO.name}</h1><p class="role">${HERO.headline}</p><p class="post">${HERO.position}</p><p class="mute">${HERO.summary}</p><a class="btn" href="#exp">${HERO.buttonExperience}</a><a class="btn" href="#contact">${HERO.buttonContact}</a><a class="btn" href="${HERO.cv}" download="CV_Sridhar_Mohanasundararajan.pdf">${HERO.buttonCV}</a></div>${gear}</div>
-<div class="stats">${$(n=>`<div class="card reveal"><div class="num"><span data-n="${+n.number||0}">0</span>${n.suffix}</div><div class="mute">${n.label}</div></div>`,DATA.numbers)}<a class="card reveal yt" href="${LINKS.website}" target="_blank" rel="noopener"><img src="${YT.logo}" alt="Cad Cam Tamil" width="72" height="67"><span><span class="num" id="subs-ta">${YT.subscribers}</span><span class="mute">${YT.tamilLabel}<span id="vids-ta"></span></span></span></a><a class="card reveal yt" id="subs-en-card" href="${LINKS.youtubeEnglish}" target="_blank" rel="noopener" hidden><span><span class="num" id="subs-en"></span><span class="mute">${YT.englishLabel}<span id="vids-en"></span></span></span></a></div>`
+<div class="stats">${$(n=>`<div class="card reveal"><div class="num"><span data-n="${+n.number||0}">0</span>${n.suffix}</div><div class="mute">${n.label}</div></div>`,DATA.numbers.filter(n=>n.show!==false))}${DATA.scholar?.show&&DATA.scholar.number?`<a class="card reveal scholar" href="${DATA.scholar.link}" target="_blank" rel="noopener"><div class="num">${DATA.scholar.number}</div><div class="mute">${DATA.scholar.label}</div></a>`:""}</div>`
 +sec("about",HEAD.about,`<div class="about">${photo(DATA.about.image,"Profile photo")}<div class="card reveal story">${$(p=>`<p>${linked(p)}</p>`,DATA.about.paragraphs)}<p class="mute">${DATA.about.languages}</p></div></div>`)
 +sec("exp",HEAD.experience,`<div class="tl">${$(e=>`<div class="card reveal"><b>${e.role}</b> <span class="mute">· ${e.dates}</span><div class="role">${e.place}</div><ul>${$(x=>`<li>${x}</li>`,e.points)}</ul></div>`,DATA.experience)}</div>`)
 +sec("skills",HEAD.skills,`<div class="skillgrid">${$(g=>`<div class="card reveal skill"><b>${g.title}</b><div class="tools">${$(x=>x.image?`<button type="button" class="tool" data-pic="${x.image}" data-name="${x.name}"><img src="${x.image}" alt="" loading="lazy">${x.name}</button>`:`<span class="tool">${x.name}</span>`,g.tools)}</div></div>`,DATA.skills)}</div><p class="mute hint">${DATA.skillsHint}</p>`)
@@ -207,7 +206,7 @@ document.getElementById("top").innerHTML=
 +sec("edu",HEAD.education,`<div class="grid">${$(e=>card(e.degree,e.college),DATA.education)}</div>`)
 +sec("projects",HEAD.research,`<div class="card reveal interests"><b>${DATA.research.title}</b><ul>${$(x=>`<li>${x}</li>`,DATA.research.interests)}</ul></div><p class="card reveal">${DATA.research.note}</p>${link(LINKS.orcid,"ORCID profile")}`)
 +(DATA.projects.length?sec("work",HEAD.projects,`<div class="grid">${$(p=>card(p.title,p.description),DATA.projects)}</div>`):"")
-+sec("courses",HEAD.courses,`<div class="card reveal brand"><a href="${LINKS.website}" target="_blank" rel="noopener"><img src="${YT.logo}" alt="Cad Cam Tamil logo" width="96" height="90"></a><p>${DATA.courses.text.replace("{subscribers}",`<span id="subs-text">${YT.subscribers}</span>`).replace("{videos}",`<span id="vids-text">${YT.videos}</span>`)}</p></div>${link(LINKS.youtubeTamil,"YouTube: Tamil")}${link(LINKS.youtubeEnglish,"YouTube: English")}${link(LINKS.udemy,"Udemy")}${link(LINKS.website,"Cad Cam Tamil")}`)
++sec("courses",HEAD.courses,`<div class="coursepair"><div class="card reveal brand"><a href="${LINKS.website}" target="_blank" rel="noopener"><img src="${YT.logo}" alt="Cad Cam Tamil logo" width="96" height="90"></a><p>${DATA.courses.text.replace("{subscribers}",`<span id="subs-text">${YT.subscribers}</span>`).replace("{videos}",`<span id="vids-text">${YT.videos}</span>`)}</p></div><div class="card reveal yt"><h3>YouTube</h3><a href="${LINKS.website}" target="_blank" rel="noopener"><b>${YT.tamilLabel}</b><span class="mute"><span class="num" id="subs-ta">${YT.subscribers}</span> subscribers<span id="vids-ta"></span></span></a><a href="${LINKS.youtubeEnglish}" target="_blank" rel="noopener" id="subs-en-card" hidden><b>${YT.englishLabel}</b><span class="mute"><span class="num" id="subs-en"></span> subscribers<span id="vids-en"></span></span></a></div></div>${link(LINKS.youtubeTamil,"YouTube: Tamil")}${link(LINKS.youtubeEnglish,"YouTube: English")}${link(LINKS.udemy,"Udemy")}${link(LINKS.website,"Cad Cam Tamil")}`)
 +sec("gallery",HEAD.gallery,`<div class="card reveal wide">${show(0,"Highlights")}</div><div class="grid pairs">${DATA.gallery.folders.map((f,i)=>`<figure class="card reveal">${show(i+1,f.title)}<figcaption>${f.title}</figcaption></figure>`).join("")}</div>`)
 +sec("contact",HEAD.contact,`<p class="card reveal">${DATA.contact.text}<br><a href="mailto:${DATA.contact.email}">${DATA.contact.email}</a><br><span class="mute">${DATA.contact.location}</span></p>${link(LINKS.meeting,"Request a meeting")}${link(LINKS.linkedin,"LinkedIn")}`)
 +`<footer>© ${new Date().getFullYear()} ${DATA.footer}</footer>`;
@@ -241,10 +240,12 @@ if(DATA.projects.length)document.querySelector('nav a[href="#edu"]').insertAdjac
 const short=n=>new Intl.NumberFormat("en",{notation:"compact",maximumFractionDigits:1}).format(n);
 fetch("subscribers.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;
  const set=(id,v)=>document.getElementById(id).textContent=v,num=n=>n.toLocaleString("en");
- if(d.tamil>0){set("subs-ta",short(d.tamil));set("subs-text",short(d.tamil))}
- if(d.tamilVideos>0){set("vids-ta"," · "+num(d.tamilVideos)+" videos");set("vids-text",num(d.tamilVideos))}
+ // one card, a row for each channel; the Courses text shows the two added together
+ const subs=(d.tamil||0)+(d.english||0),vids=(d.tamilVideos||0)+(d.englishVideos||0);
+ if(d.tamil>0){set("subs-ta",short(d.tamil));set("subs-text",short(subs))}
+ if(d.tamilVideos>0){set("vids-ta"," · "+num(d.tamilVideos)+" videos");set("vids-text",num(vids))}
  if(d.englishVideos>0)set("vids-en"," · "+num(d.englishVideos)+" videos");
- if(d.english>0){document.getElementById("subs-en").textContent=short(d.english);document.getElementById("subs-en-card").hidden=false;document.querySelector(".stats").classList.add("four")}}).catch(()=>{});
+ if(d.english>0){set("subs-en",short(d.english));document.getElementById("subs-en-card").hidden=false}}).catch(()=>{});
 const groups=[...document.querySelectorAll("dialog.group")];
 document.querySelectorAll(".certcard").forEach(el=>el.onclick=()=>groups[+el.dataset.g].showModal());
 groups.forEach(d=>d.onclick=e=>{if(e.target===d)d.close()});

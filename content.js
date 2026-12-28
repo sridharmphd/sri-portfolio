@@ -13,19 +13,33 @@ window.SITE={
   {
    "number": "15",
    "suffix": "+",
-   "label": "years of experience"
+   "label": "years of experience",
+   "show": true
   },
   {
    "number": "3",
    "suffix": "",
-   "label": "countries: India, Oman, Qatar"
+   "label": "countries: India, Oman, Qatar",
+   "show": true
+  },
+  {
+   "number": "32",
+   "suffix": "",
+   "label": "certifications and courses",
+   "show": true
   }
  ],
+ "scholar": {
+  "show": false,
+  "number": "",
+  "label": "Google Scholar citations",
+  "link": ""
+ },
  "youtube": {
   "subscribers": "67K+",
   "videos": "1,347+",
-  "tamilLabel": "Cad Cam Tamil subscribers",
-  "englishLabel": "Cad Cam Engg subscribers",
+  "tamilLabel": "Cad Cam Tamil",
+  "englishLabel": "Cad Cam Engg",
   "logo": "images/cadcamtamil-logo.png"
  },
  "headings": {

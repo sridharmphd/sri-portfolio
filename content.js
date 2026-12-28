@@ -1,7 +1,7 @@
 window.SITE={
  "hero": {
   "name": "Sridhar Mohanasundararajan",
-  "headline": "Mechanical Engineering Educator | CAD/CAM, CNC & Advanced Manufacturing.",
+  "headline": "Mechanical Engineering Educator | CAD/CAM, CNC  Advanced Manufacturing.",
   "position": "Mechanical Instructor, University of Doha for Science and Technology, Qatar",
   "summary": "15+ years in CAD/CAM, CNC machining and advanced manufacturing across India, Oman and Qatar.",
   "buttonExperience": "View experience",

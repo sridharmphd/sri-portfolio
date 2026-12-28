@@ -60,7 +60,7 @@ const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(t
 const changed=()=>{dirty=true;$("save").disabled=!token;say(token?"You have changes that are not saved yet.":"Preview only: log in to save.")};
 addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
 
-const NAMES={hero:"Top of the page",numbers:"Number boxes",scholar:"Google Scholar box",show:"Show on website",youtube:"YouTube boxes",headings:"Section titles",about:"About me",experience:"Experience",skills:"Skills",certifications:"Certifications",education:"Education (add PhD here)",research:"Research",projects:"Projects",courses:"Courses",gallery:"Gallery",contact:"Contact",links:"Links",footer:"Bottom line",skillsHint:"Hint under skills",
+const NAMES={hero:"Top of the page",numbers:"Number boxes",scholar:"Google Scholar box",show:"Show on website",showMeeting:"Show the 'Request a meeting' button",youtube:"YouTube boxes",headings:"Section titles",about:"About me",experience:"Experience",skills:"Skills",certifications:"Certifications",education:"Education (add PhD here)",research:"Research",projects:"Projects",courses:"Courses",gallery:"Gallery",contact:"Contact",links:"Links",footer:"Bottom line",skillsHint:"Hint under skills",
   folders:"Folders",highlights:"Top slideshow photos",photos:"Photos",paragraphs:"Paragraphs",points:"Points",tools:"Tools",items:"Names in the list",certificates:"Certificate pictures",interests:"Research interests",title:"Title",name:"Name",image:"Picture",logo:"Logo",cv:"CV file (PDF)"};
 const label=k=>NAMES[k]||k.replace(/([A-Z])/g," $1").replace(/^./,c=>c.toUpperCase());
 // what a new entry looks like, by list name

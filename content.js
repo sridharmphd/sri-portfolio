@@ -647,7 +647,8 @@ window.SITE={
  "contact": {
   "text": "I welcome enquiries about training, research collaboration and guest lectures.",
   "email": "sridhar@cadcamtamil.in",
-  "location": "Based in Doha, Qatar"
+  "location": "Based in Doha, Qatar",
+  "showMeeting": true
  },
  "links": {
   "website": "https://www.cadcamtamil.in/",

@@ -1,7 +1,7 @@
 window.SITE={
  "hero": {
   "name": "Sridhar Mohanasundararajan",
-  "headline": "Mechanical Engineering Educator | CAD/CAM, CNC  Advanced Manufacturing.",
+  "headline": "Mechanical Engineering Educator | CAD/CAM, & CNC  Advanced Manufacturing.",
   "position": "Mechanical Instructor, University of Doha for Science and Technology, Qatar",
   "summary": "15+ years in CAD/CAM, CNC machining and advanced manufacturing across India, Oman and Qatar.",
   "buttonExperience": "View experience",
@@ -645,5 +645,5 @@ window.SITE={
   "meeting": "https://calendar.google.com/calendar/appointments/schedules/AcZssZ27_GKmy-EJXFOolpHaH1QVceTIOmp-p3JPxDRpG0sp8yrKm9l9e6YmQwMvM1yjRug4pc6L3yT-?gv=true",
   "linkedin": "https://www.linkedin.com/in/sridharm/"
  },
- "footer": "Sridhar M. 2027 All rights reserved."
+ "footer": "Sridhar M. All rights reserved."
 };

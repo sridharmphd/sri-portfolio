@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.github.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.github.com https://*.workers.dev">
 <title>Website editor</title>
 <style>
 body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#fff7f1;color:#2b1a12}
@@ -50,7 +50,9 @@ label.check input{width:auto;margin-right:6px}
 </main>
 <script src="content.js"></script>
 <script>
-const REPO="sridharmphd/sri-portfolio",API="https://api.github.com/repos/"+REPO,KEY="portfolioEditorKey";
+// address of the Cloudflare login server. Empty: log in with a GitHub token. Set: log in with username and password.
+const SERVER="https://sri-editor.sridhar-mohanasundararajan.workers.dev";
+const REPO="sridharmphd/sri-portfolio",API=SERVER?SERVER+"/repo":"https://api.github.com/repos/"+REPO,KEY=SERVER?"portfolioEditorSession":"portfolioEditorKey";
 const $=id=>document.getElementById(id);
 let data=window.SITE,dirty=false,token=localStorage.getItem(KEY)||"",base=null;
 const files=new Map(); // path -> {b64,url} waiting to be saved
@@ -158,7 +160,7 @@ async function gh(path,opt={}){
   if(!r.ok)throw new Error(r.status);
   return r.json();
 }
-const explain=e=>({401:"The key is wrong or expired.",403:"This key is not allowed to change the website. Check its permission.",404:"This key cannot see the website files. Check its repository access.",422:"The website changed somewhere else. Reload this page and try again."})[e.message]||"No connection to GitHub. Try again.";
+const explain=e=>({401:SERVER?"Wrong username or password, or your login has ended.":"The key is wrong or expired.",403:"This key is not allowed to change the website. Check its permission.",404:"This key cannot see the website files. Check its repository access.",422:"The website changed somewhere else. Reload this page and try again."})[e.message]||"No connection to GitHub. Try again.";
 const parse=t=>JSON.parse(t.slice(t.indexOf("=")+1).trim().replace(/;$/,""));
 
 async function login(){
@@ -170,7 +172,7 @@ async function login(){
     data=parse(await r.text());base=head;
     localStorage.setItem(KEY,token);
     $("login").hidden=true;$("out").hidden=false;dirty=false;files.clear();$("save").disabled=true;say("Logged in. Change anything, then press Save.");draw();
-  }catch(e){token="";say(explain(e))}
+  }catch(e){token="";if(e.message==="401")localStorage.removeItem(KEY);say(explain(e))}
 }
 async function save(){
   if(!confirm("Save these changes to your public website?"))return;
@@ -191,12 +193,28 @@ async function save(){
     // not forced: fails if something else changed the website since it was loaded
     await gh("/git/refs/heads/main",{method:"PATCH",body:JSON.stringify({sha:c.sha})});
     base=c.sha;dirty=false;say("Saved ✔ The website updates in a few minutes.");
-  }catch(e){$("save").disabled=false;say("Not saved. "+explain(e))}
+  }catch(e){$("save").disabled=false;say("Not saved. "+explain(e));if(SERVER&&e.message==="401"){token="";localStorage.removeItem(KEY);$("login").hidden=false}}
 }
-$("in").onclick=()=>{token=$("token").value.trim();$("token").value="";if(!token)return;if(dirty&&!confirm("Logging in loads the live website and drops your preview changes. Continue?"))return;login()};
+if(SERVER){
+  // a real form, so the browser can remember the username and password
+  $("login").innerHTML=`<details open><summary>🔑 Log in</summary><form id="f"><label for="user">Username</label><input type="text" id="user" autocomplete="username" required><label for="pass">Password</label><input type="password" id="pass" autocomplete="current-password" required><p><button class="main">Log in</button></p></form></details>`;
+  $("f").onsubmit=async e=>{
+    e.preventDefault();say("Logging in…");
+    try{
+      const r=await fetch(SERVER+"/login",{method:"POST",body:JSON.stringify({user:$("user").value.trim(),password:$("pass").value})});
+      if(!r.ok)throw new Error(r.status);
+      token=(await r.json()).token;$("pass").value="";
+      // logging in again after a session ended keeps the unsaved changes
+      if(dirty&&base){localStorage.setItem(KEY,token);$("login").hidden=true;$("save").disabled=false;say("Logged in. Press Save.");return}
+      if(dirty&&!confirm("Logging in loads the live website and drops your preview changes. Continue?")){token="";return}
+      login();
+    }catch(err){say(explain(err))}
+  };
+}else $("in").onclick=()=>{token=$("token").value.trim();$("token").value="";if(!token)return;if(dirty&&!confirm("Logging in loads the live website and drops your preview changes. Continue?"))return;login()};
 $("out").onclick=()=>{if(dirty&&!confirm("Unsaved changes will be lost. Log out?"))return;dirty=false;localStorage.removeItem(KEY);location.reload()};
 $("save").onclick=save;
 draw();
+if(SERVER)localStorage.removeItem("portfolioEditorKey"); // an old GitHub token is no longer needed in this browser
 if(token)login();else say("Preview only: log in to save.");
 </script>
 </body>

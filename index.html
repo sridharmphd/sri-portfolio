@@ -87,6 +87,7 @@ footer{margin-top:50px;text-align:center;color:var(--mute);font-size:14px}
 .slide span{position:absolute;right:6px;bottom:6px;background:#000a;color:#fff;border-radius:10px;padding:1px 8px;font-size:12px}
 @keyframes fade{from{opacity:.2}}
 .wide{margin-bottom:14px}
+.story+.extra{margin-top:14px}
 .wide .slide{aspect-ratio:16/9;max-width:760px;margin:auto}
 .wide .slide img{object-fit:contain}
 #box{margin:auto;border:0;background:transparent;max-width:96vw;max-height:96vh;color:#fff;text-align:center;overflow:hidden}
@@ -184,8 +185,10 @@ const DATA=esc(window.SITE),HEAD=DATA.headings,LINKS=DATA.links;
 const card=(h,p)=>`<div class="card reveal"><b>${h}</b><div class="mute">${p}</div></div>`;
 const sec=(id,title,html)=>`<section id="${id}"><h2>${title}</h2>${html}</section>`;
 const photo=(file,label)=>`<div class="photo">${label}<img src="${file}" alt="${label}" onerror="this.remove()"></div>`;
-// picture sets: 0 is the top slideshow, 1.. are the gallery folders
-const SETS=[DATA.gallery.highlights,...DATA.gallery.folders.map(f=>f.photos)],COUNTS=SETS.map(a=>a.length);
+// sections the user added in the editor; they appear above Contact
+const EXTRA=(DATA.sections||[]).filter(s=>s.show!==false&&s.title);
+// picture sets: 0 is the top slideshow, then the gallery folders, then the added sections
+const SETS=[DATA.gallery.highlights,...DATA.gallery.folders.map(f=>f.photos),...EXTRA.map(s=>s.photos||[])],COUNTS=SETS.map(a=>a.length);
 const pic=(g,i)=>SETS[g][i-1];
 const show=(g,label)=>!COUNTS[g]?`<div class="photo soon">Photos coming soon</div>`:`<button type="button" class="photo slide" data-g="${g}" data-i="1" style="--bg:url('${pic(g,1)}')" aria-label="Enlarge photo: ${label}"><img src="${pic(g,1)}" alt="${label}" loading="lazy"><span>1 / ${COUNTS[g]}</span></button>`;
 const ALL=window.SITE.certifications.flatMap(c=>c.certificates),CERTS=ALL.map(c=>c.name);
@@ -208,6 +211,8 @@ document.getElementById("top").innerHTML=
 +(DATA.projects.length?sec("work",HEAD.projects,`<div class="grid">${$(p=>card(p.title,p.description),DATA.projects)}</div>`):"")
 +sec("courses",HEAD.courses,`<div class="coursepair"><div class="card reveal brand"><a href="${LINKS.website}" target="_blank" rel="noopener"><img src="${YT.logo}" alt="Cad Cam Tamil logo" width="96" height="90"></a><p>${DATA.courses.text.replace("{subscribers}",`<span id="subs-text">${YT.subscribers}</span>`).replace("{videos}",`<span id="vids-text">${YT.videos}</span>`)}</p></div><div class="card reveal yt"><h3>YouTube</h3><a href="${LINKS.website}" target="_blank" rel="noopener"><b>${YT.tamilLabel}</b><span class="mute"><span class="num" id="subs-ta">${YT.subscribers}</span> subscribers<span id="vids-ta"></span></span></a><a href="${LINKS.youtubeEnglish}" target="_blank" rel="noopener" id="subs-en-card" hidden><b>${YT.englishLabel}</b><span class="mute"><span class="num" id="subs-en"></span> subscribers<span id="vids-en"></span></span></a></div></div>${link(LINKS.youtubeTamil,"YouTube: Tamil")}${link(LINKS.youtubeEnglish,"YouTube: English")}${link(LINKS.udemy,"Udemy")}${link(LINKS.website,"Cad Cam Tamil")}`)
 +sec("gallery",HEAD.gallery,`<div class="card reveal wide">${show(0,"Highlights")}</div><div class="grid pairs">${DATA.gallery.folders.map((f,i)=>`<figure class="card reveal">${show(i+1,f.title)}<figcaption>${f.title}</figcaption></figure>`).join("")}</div>`)
++EXTRA.map((s,i)=>{const text=(s.paragraphs||[]).filter(p=>p.trim()),g=1+DATA.gallery.folders.length+i;
+ return sec("extra-"+(i+1),s.title,(text.length?`<div class="card reveal story">${$(p=>`<p>${linked(p)}</p>`,text)}</div>`:"")+(COUNTS[g]?`<div class="card reveal wide extra">${show(g,s.title)}</div>`:""))}).join("")
 +sec("contact",HEAD.contact,`<p class="card reveal">${DATA.contact.text}<br><a href="mailto:${DATA.contact.email}">${DATA.contact.email}</a><br><span class="mute">${DATA.contact.location}</span></p>${DATA.contact.showMeeting!==false?link(LINKS.meeting,"Request a meeting"):""}${link(LINKS.linkedin,"LinkedIn")}`)
 +`<footer>© ${new Date().getFullYear()} ${DATA.footer}</footer>`;
 for(const[id,k]of[["exp","experience"],["skills","skills"],["certs","certifications"],["edu","education"],["projects","research"],["courses","courses"],["gallery","gallery"],["contact","contact"]])document.querySelector(`nav a[href="#${id}"]`).innerHTML=HEAD[k];
@@ -235,6 +240,7 @@ function showPic(el){peek.querySelector("img").src=el.dataset.pic;peek.querySele
 const hidePic=()=>peek.classList.remove("on");
 document.querySelectorAll("button.tool").forEach(el=>{el.onpointerenter=e=>{if(e.pointerType==="mouse")showPic(el)};el.onpointerleave=e=>{if(e.pointerType==="mouse")hidePic()};el.onfocus=el.onclick=()=>showPic(el);el.onblur=hidePic});
 addEventListener("scroll",hidePic,{passive:true});addEventListener("keydown",e=>{if(e.key==="Escape")hidePic()});
+EXTRA.forEach((s,i)=>document.querySelector('nav a[href="#contact"]').insertAdjacentHTML("beforebegin",`<a href="#extra-${i+1}">${s.title}</a>`));
 // menu link for Projects, and live YouTube counts (subscribers.json is refreshed by GitHub)
 if(DATA.projects.length)document.querySelector('nav a[href="#edu"]').insertAdjacentHTML("afterend",`<a href="#work">${HEAD.projects}</a>`);
 const short=n=>new Intl.NumberFormat("en",{notation:"compact",maximumFractionDigits:1}).format(n);

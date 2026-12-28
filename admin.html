@@ -62,11 +62,11 @@ const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(t
 const changed=()=>{dirty=true;$("save").disabled=!token;say(token?"You have changes that are not saved yet.":"Preview only: log in to save.")};
 addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
 
-const NAMES={hero:"Top of the page",numbers:"Number boxes",scholar:"Google Scholar box",show:"Show on website",showMeeting:"Show the 'Request a meeting' button",youtube:"YouTube boxes",headings:"Section titles",about:"About me",experience:"Experience",skills:"Skills",certifications:"Certifications",education:"Education (add PhD here)",research:"Research",projects:"Projects",courses:"Courses",gallery:"Gallery",contact:"Contact",links:"Links",footer:"Bottom line",skillsHint:"Hint under skills",
+const NAMES={hero:"Top of the page",numbers:"Number boxes",scholar:"Google Scholar box",show:"Show on website",showMeeting:"Show the 'Request a meeting' button",youtube:"YouTube boxes",headings:"Section titles",about:"About me",experience:"Experience",skills:"Skills",certifications:"Certifications",education:"Education (add PhD here)",research:"Research",projects:"Projects",sections:"New sections",courses:"Courses",gallery:"Gallery",contact:"Contact",links:"Links",footer:"Bottom line",skillsHint:"Hint under skills",
   folders:"Folders",highlights:"Top slideshow photos",photos:"Photos",paragraphs:"Paragraphs",points:"Points",tools:"Tools",items:"Names in the list",certificates:"Certificate pictures",interests:"Research interests",title:"Title",name:"Name",image:"Picture",logo:"Logo",cv:"CV file (PDF)"};
 const label=k=>NAMES[k]||k.replace(/([A-Z])/g," $1").replace(/^./,c=>c.toUpperCase());
 // what a new entry looks like, by list name
-const NEW={numbers:{number:"",suffix:"",label:"",show:true},experience:{role:"",place:"",dates:"",points:[""]},skills:{title:"",tools:[]},tools:{name:"",image:""},certifications:{title:"",items:[],certificates:[]},certificates:{name:"",image:""},education:{degree:"",college:""},projects:{title:"",description:""},folders:{title:"",photos:[]}};
+const NEW={numbers:{number:"",suffix:"",label:"",show:true},experience:{role:"",place:"",dates:"",points:[""]},skills:{title:"",tools:[]},tools:{name:"",image:""},certifications:{title:"",items:[],certificates:[]},certificates:{name:"",image:""},education:{degree:"",college:""},projects:{title:"",description:""},sections:{title:"",show:true,paragraphs:[""],photos:[]},folders:{title:"",photos:[]}};
 // lists where a new entry goes first
 const FIRST=new Set(["experience","education","projects"]);
 
@@ -120,7 +120,7 @@ function field(obj,key,id){
       const title=item.title||item.role||item.name||item.degree||item.label||"(new)";
       return box(id+"."+i,title,moveButtons(v,i),...Object.keys(item).map(k=>field(item,k,id+"."+i+"."+k)));
     });
-    const add=el("button",{type:"button",textContent:key==="folders"?"➕ New folder":"➕ Add",onclick:()=>{
+    const add=el("button",{type:"button",textContent:key==="folders"?"➕ New folder":key==="sections"?"➕ New section":"➕ Add",onclick:()=>{
       const item=structuredClone(NEW[key]??""),at=FIRST.has(key)?0:v.length;
       v.splice(at,0,item);open.add(id);open.add(id+"."+at);changed();draw()}});
     return box(id,`${label(key)} (${v.length})`,...(FIRST.has(key)?[add,...rows]:[...rows,add]));
@@ -151,7 +151,8 @@ function text(obj,key,caption){
 function draw(){
   if(!base)return $("form").replaceChildren(); // the editor appears only after login
   const y=scrollY;
-  const order=["gallery","about","hero","experience","education","projects","skills","certifications","research","courses","contact","links","numbers","scholar","youtube","headings","skillsHint","footer"];
+  data.sections??=[];
+  const order=["gallery","about","hero","experience","education","projects","sections","skills","certifications","research","courses","contact","links","numbers","scholar","youtube","headings","skillsHint","footer"];
   $("form").replaceChildren(...order.filter(k=>k in data).map(k=>field(data,k,k)));
   scrollTo(0,y);
 }

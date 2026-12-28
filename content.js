@@ -449,8 +449,8 @@ window.SITE={
  "research": {
   "title": "Research interests",
   "interests": [
-   "CNC machining",
    "Abrasive waterjet cutting",
+   "CNC machining",
    "Laser cutting",
    "Surface texturing",
    "Eco-friendly manufacturing"
@@ -648,7 +648,7 @@ window.SITE={
   "text": "I welcome enquiries about training, research collaboration and guest lectures.",
   "email": "sridhar@cadcamtamil.in",
   "location": "Based in Doha, Qatar",
-  "showMeeting": true
+  "showMeeting": false
  },
  "links": {
   "website": "https://www.cadcamtamil.in/",

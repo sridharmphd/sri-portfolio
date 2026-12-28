@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.github.com">
+<title>Website editor</title>
+<style>
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#fff7f1;color:#2b1a12}
+header{position:sticky;top:0;z-index:2;background:#fff;border-bottom:2px solid #e5561d;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto}
+main{max-width:860px;margin:auto;padding:16px}
+button,.pick{font:inherit;min-height:40px;padding:6px 14px;border:1px solid #e5561d;border-radius:10px;background:#fff;color:#2b1a12;cursor:pointer;display:inline-flex;align-items:center}
+button.main{background:#e5561d;color:#fff;font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+.pick input{display:none}
+details{background:#fff;border:1px solid #f0d5c4;border-radius:12px;padding:8px 12px;margin:10px 0}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+label{display:block;font-size:14px;margin:10px 0 2px;color:#8a5a43}
+input[type=text],input[type=password],textarea{box-sizing:border-box;width:100%;font:inherit;padding:8px;border:1px solid #d9b8a5;border-radius:8px}
+.bar{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin:6px 0}
+.bar button{min-height:32px;padding:2px 10px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:8px 0}
+.photos figure{margin:0;border:1px solid #f0d5c4;border-radius:10px;padding:6px;text-align:center}
+img.th{max-width:100%;height:100px;object-fit:contain;display:block;margin:auto}
+#msg{padding:8px 16px;background:#ffe9dc}
+#msg:empty,[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <b>✏️ Website editor</b>
+  <a href="index.html" target="_blank">View website</a>
+  <button id="save" class="main" disabled>💾 Save to website</button>
+  <button id="out" hidden>Log out</button>
+</header>
+<div id="msg"></div>
+<main>
+  <section id="login">
+    <details open><summary>🔑 Log in</summary>
+      <label for="token">Paste your GitHub key (token)</label>
+      <input type="password" id="token" autocomplete="off">
+      <p><button id="in" class="main">Log in</button></p>
+      <p style="font-size:14px">Make the key once at github.com → Settings → Developer settings → Fine-grained tokens. Repository access: only <b>sri-portfolio</b>. Permission: <b>Contents: Read and write</b>. Never share this key and do not use it on a public computer.</p>
+    </details>
+  </section>
+  <div id="form"></div>
+</main>
+<script src="content.js"></script>
+<script>
+const REPO="sridharmphd/sri-portfolio",API="https://api.github.com/repos/"+REPO,KEY="portfolioEditorKey";
+const $=id=>document.getElementById(id);
+let data=window.SITE,dirty=false,token=localStorage.getItem(KEY)||"",base=null;
+const files=new Map(); // path -> {b64,url} waiting to be saved
+
+const say=t=>$("msg").textContent=t;
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(k=>k!=null));return e};
+const changed=()=>{dirty=true;$("save").disabled=!token;say(token?"You have changes that are not saved yet.":"Preview only: log in to save.")};
+addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+
+const NAMES={hero:"Top of the page",numbers:"Number boxes",youtube:"YouTube boxes",headings:"Section titles",about:"About me",experience:"Experience",skills:"Skills",certifications:"Certifications",education:"Education (add PhD here)",research:"Research",projects:"Projects",courses:"Courses",gallery:"Gallery",contact:"Contact",links:"Links",footer:"Bottom line",skillsHint:"Hint under skills",
+  folders:"Folders",highlights:"Top slideshow photos",photos:"Photos",paragraphs:"Paragraphs",points:"Points",tools:"Tools",items:"Names in the list",certificates:"Certificate pictures",interests:"Research interests",title:"Title",name:"Name",image:"Picture",logo:"Logo",cv:"CV file (PDF)"};
+const label=k=>NAMES[k]||k.replace(/([A-Z])/g," $1").replace(/^./,c=>c.toUpperCase());
+// what a new entry looks like, by list name
+const NEW={numbers:{number:"",suffix:"",label:""},experience:{role:"",place:"",dates:"",points:[""]},skills:{title:"",tools:[]},tools:{name:"",image:""},certifications:{title:"",items:[],certificates:[]},certificates:{name:"",image:""},education:{degree:"",college:""},projects:{title:"",description:""},folders:{title:"",photos:[]}};
+// lists where a new entry goes first
+const FIRST=new Set(["experience","education","projects"]);
+
+const src=p=>files.has(p)?files.get(p).url:p;
+const toB64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(",")[1]);r.onerror=no;r.readAsDataURL(blob)});
+let n=0;
+async function addImage(file,keepPng){
+  const bmp=await createImageBitmap(file,{imageOrientation:"from-image"}),k=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+  const c=el("canvas",{width:Math.round(bmp.width*k),height:Math.round(bmp.height*k)}),g=c.getContext("2d");
+  const png=keepPng&&file.type==="image/png";
+  if(!png){g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height)}
+  g.drawImage(bmp,0,0,c.width,c.height);
+  const blob=await new Promise(ok=>c.toBlob(ok,png?"image/png":"image/jpeg",.85));
+  const path=`images/u-${Date.now()}-${++n}.${png?"png":"jpg"}`;
+  files.set(path,{b64:await toB64(blob),url:URL.createObjectURL(blob)});
+  return path;
+}
+const picker=(text,accept,multiple,done)=>{
+  const input=el("input",{type:"file",accept,multiple});
+  input.onchange=async()=>{try{await done([...input.files])}catch(e){say("Could not read that file. Use a JPG or PNG photo.")}};
+  return el("label",{className:"pick"},text,input);
+};
+const moveButtons=(arr,i)=>{
+  const go=(text,title,fn,off)=>el("button",{type:"button",textContent:text,title,disabled:off,onclick:()=>{fn();changed();draw()}});
+  return el("div",{className:"bar"},
+    go("↑","Move earlier",()=>[arr[i-1],arr[i]]=[arr[i],arr[i-1]],i===0),
+    go("↓","Move later",()=>[arr[i+1],arr[i]]=[arr[i],arr[i+1]],i===arr.length-1),
+    go("✕","Remove",()=>arr.splice(i,1),false));
+};
+const open=new Set();
+function box(id,title,...kids){
+  const d=el("details",{open:open.has(id)},el("summary",{textContent:title}),...kids);
+  d.ontoggle=()=>d.open?open.add(id):open.delete(id);
+  return d;
+}
+function photoList(arr,key,id){
+  const grid=el("div",{className:"photos"});
+  arr.forEach((p,i)=>{
+    const star=key==="photos"&&!data.gallery.highlights.includes(p)
+      ?el("button",{type:"button",textContent:"★ Top",title:"Also show in the top slideshow",onclick:()=>{data.gallery.highlights.unshift(p);changed();draw()}}):null;
+    grid.append(el("figure",{},el("img",{className:"th",src:src(p),alt:""}),moveButtons(arr,i),star));
+  });
+  return box(id,`📷 ${label(key)} (${arr.length})`,picker("➕ Add photos","image/*",true,async list=>{for(const f of list)arr.push(await addImage(f));open.add(id);changed();draw()}),grid);
+}
+function field(obj,key,id){
+  const v=obj[key];
+  if(Array.isArray(v)){
+    if(key==="photos"||key==="highlights")return photoList(v,key,id);
+    const rows=v.map((item,i)=>{
+      if(typeof item==="string")return el("div",{},text(v,i,""),moveButtons(v,i));
+      const title=item.title||item.role||item.name||item.degree||item.label||"(new)";
+      return box(id+"."+i,title,moveButtons(v,i),...Object.keys(item).map(k=>field(item,k,id+"."+i+"."+k)));
+    });
+    const add=el("button",{type:"button",textContent:key==="folders"?"➕ New folder":"➕ Add",onclick:()=>{
+      const item=structuredClone(NEW[key]??""),at=FIRST.has(key)?0:v.length;
+      v.splice(at,0,item);open.add(id);open.add(id+"."+at);changed();draw()}});
+    return box(id,`${label(key)} (${v.length})`,...(FIRST.has(key)?[add,...rows]:[...rows,add]));
+  }
+  if(v&&typeof v==="object")return box(id,label(key),...Object.keys(v).map(k=>field(v,k,id+"."+k)));
+  if(key==="image"||key==="logo"){
+    const pick=picker("📷 Choose picture","image/*",false,async l=>{obj[key]=await addImage(l[0],true);changed();draw()});
+    return el("div",{},el("label",{textContent:label(key)}),v?el("img",{className:"th",src:src(v),alt:""}):null,pick);
+  }
+  if(key==="cv"){
+    const pick=picker("📄 Replace CV","application/pdf",false,async l=>{
+      const path="CV_Sridhar_Mohanasundararajan.pdf";
+      files.set(path,{b64:await toB64(l[0]),url:path});obj[key]=path;changed();say("New CV chosen: "+l[0].name+". Press Save.")});
+    return el("div",{},el("label",{textContent:label(key)}),el("div",{textContent:"Check that the PDF has no phone number, passport number or home address."}),pick);
+  }
+  return text(obj,key,label(key));
+}
+function text(obj,key,caption){
+  const v=String(obj[key]),long=v.length>60;
+  const input=el(long?"textarea":"input",long?{rows:Math.min(8,Math.ceil(v.length/70)+1)}:{type:"text"});
+  input.value=v;input.oninput=()=>{obj[key]=input.value;changed()};
+  return caption?el("label",{},caption,input):input;
+}
+function draw(){
+  const y=scrollY;
+  const order=["gallery","about","hero","experience","education","projects","skills","certifications","research","courses","contact","links","numbers","youtube","headings","skillsHint","footer"];
+  $("form").replaceChildren(...order.filter(k=>k in data).map(k=>field(data,k,k)));
+  scrollTo(0,y);
+}
+
+async function gh(path,opt={}){
+  const r=await fetch(API+path,{...opt,cache:"no-store",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json",...opt.headers}});
+  if(!r.ok)throw new Error(r.status);
+  return r.json();
+}
+const explain=e=>({401:"The key is wrong or expired.",403:"This key is not allowed to change the website. Check its permission.",404:"This key cannot see the website files. Check its repository access.",422:"The website changed somewhere else. Reload this page and try again."})[e.message]||"No connection to GitHub. Try again.";
+const parse=t=>JSON.parse(t.slice(t.indexOf("=")+1).trim().replace(/;$/,""));
+
+async function login(){
+  say("Loading the latest website…");
+  try{
+    const head=(await gh("/git/ref/heads/main")).object.sha;
+    const r=await fetch(`${API}/contents/content.js?ref=${head}`,{cache:"no-store",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github.raw+json"}});
+    if(!r.ok)throw new Error(r.status);
+    data=parse(await r.text());base=head;
+    localStorage.setItem(KEY,token);
+    $("login").hidden=true;$("out").hidden=false;dirty=false;files.clear();$("save").disabled=true;say("Logged in. Change anything, then press Save.");draw();
+  }catch(e){token="";say(explain(e))}
+}
+async function save(){
+  if(!confirm("Save these changes to your public website?"))return;
+  $("save").disabled=true;say("Saving… please keep this page open.");
+  try{
+    const json=JSON.stringify(data,null,1),tree=[{path:"content.js",mode:"100644",type:"blob",content:"window.SITE="+json+";\n"}];
+    for(const[path,f]of files){
+      if(!json.includes(JSON.stringify(path)))continue; // added and then removed
+      const blob=await gh("/git/blobs",{method:"POST",body:JSON.stringify({content:f.b64,encoding:"base64"})});
+      tree.push({path,mode:"100644",type:"blob",sha:blob.sha});
+    }
+    // GitHub's own count updates may have added commits; that is fine while the content itself is unchanged
+    const head=(await gh("/git/ref/heads/main")).object.sha,sha=async ref=>(await gh("/contents/content.js?ref="+ref)).sha;
+    if(head!==base){if(await sha(head)!==await sha(base))throw new Error("422");base=head}
+    const parent=await gh("/git/commits/"+base);
+    const t=await gh("/git/trees",{method:"POST",body:JSON.stringify({base_tree:parent.tree.sha,tree})});
+    const c=await gh("/git/commits",{method:"POST",body:JSON.stringify({message:"Edit website from the editor",tree:t.sha,parents:[base]})});
+    // not forced: fails if something else changed the website since it was loaded
+    await gh("/git/refs/heads/main",{method:"PATCH",body:JSON.stringify({sha:c.sha})});
+    base=c.sha;dirty=false;say("Saved ✔ The website updates in a few minutes.");
+  }catch(e){$("save").disabled=false;say("Not saved. "+explain(e))}
+}
+$("in").onclick=()=>{token=$("token").value.trim();$("token").value="";if(!token)return;if(dirty&&!confirm("Logging in loads the live website and drops your preview changes. Continue?"))return;login()};
+$("out").onclick=()=>{if(dirty&&!confirm("Unsaved changes will be lost. Log out?"))return;dirty=false;localStorage.removeItem(KEY);location.reload()};
+$("save").onclick=save;
+draw();
+if(token)login();else say("Preview only: log in to save.");
+</script>
+</body>
+</html>

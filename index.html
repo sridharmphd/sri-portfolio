@@ -12,6 +12,7 @@
 <meta property="og:description" content="Portfolio of Sridhar Mohanasundararajan: CAD/CAM, CNC and advanced manufacturing educator.">
 <meta property="og:image" content="https://sri.cadcamtamil.in/images/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sri.cadcamtamil.in/">
 <meta name="description" content="Portfolio of Sridhar Mohanasundararajan: CAD/CAM, CNC and advanced manufacturing educator.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -464,6 +465,9 @@ addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY});
 for(const t of ["pointerup","pointercancel"])addEventListener(t,e=>{if(e.pointerType!=="mouse")mx=my=-999});
 document.documentElement.addEventListener("mouseleave",()=>{mx=my=-999});
 size();frame();
+// profile details for search engines, taken from the same content as the page
+{const S=window.SITE,L=S.links,at=p=>new URL(p,"https://sri.cadcamtamil.in/").href;
+document.head.append(Object.assign(document.createElement("script"),{type:"application/ld+json",textContent:JSON.stringify({"@context":"https://schema.org","@type":"ProfilePage",mainEntity:{"@type":"Person",name:S.hero.name,url:at(""),image:at(S.about.image),jobTitle:S.experience[0]?.role,worksFor:{"@type":"CollegeOrUniversity",name:S.experience[0]?.place},alumniOf:S.education.map(e=>({"@type":"EducationalOrganization",name:e.college})),knowsAbout:S.research.interests,sameAs:[L.linkedin,L.orcid,L.credly,L.youtubeTamil,L.youtubeEnglish,L.udemy,L.website].filter(Boolean)}})}))}
 </script>
 </body>
 </html>

@@ -218,6 +218,10 @@ window.SITE={
     {
      "name": "Formlabs resin",
      "image": "images/skill-11.jpg"
+    },
+    {
+     "name": "Bambu Lab X1",
+     "image": "images/skill-bambu-x1.jpg"
     }
    ]
   },

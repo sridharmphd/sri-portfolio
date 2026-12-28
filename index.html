@@ -175,7 +175,8 @@ header nav a:last-child{margin-right:40px}
 <dialog id="box" aria-label="Photo viewer"><img alt=""><p></p><button type="button" data-d="-1" aria-label="Previous photo">&#8249;</button><button type="button" data-d="0">Close</button><button type="button" data-d="1" aria-label="Next photo">&#8250;</button></dialog>
 <header><nav aria-label="Sections"><a href="#top">Home</a><a href="#about">About</a><a href="#exp">Experience</a><a href="#skills">Skills</a><a href="#certs">Certifications</a><a href="#edu">Education</a><a href="#projects">Research</a><a href="#courses">Courses</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav></header>
 <main class="wrap" id="top"></main>
-<script src="content.js"></script>
+<!-- a fresh copy every visit, so saves from admin.html show without the 10-minute browser cache -->
+<script>document.write('<script src="content.js?t='+Date.now()+'"><\/script>')</script>
 <script>
 const $=(t,a)=>a.map(t).join("");
 // All text and photo lists live in content.js (edit them with admin.html).

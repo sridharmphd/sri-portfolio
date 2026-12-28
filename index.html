@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sridhar Mohanasundararajan | Mechanical Engineering Educator</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sri.cadcamtamil.in/">
+<meta property="og:title" content="Sridhar Mohanasundararajan | Mechanical Engineering Educator">
+<meta property="og:description" content="Portfolio of Sridhar Mohanasundararajan: CAD/CAM, CNC and advanced manufacturing educator.">
+<meta property="og:image" content="https://sri.cadcamtamil.in/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Portfolio of Sridhar Mohanasundararajan: CAD/CAM, CNC and advanced manufacturing educator.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,sans-serif;line-height:1.55;background:var(--bg);color:var(--ink);overflow-x:hidden}
+:root{--bg:#fff7f1;--ink:#2b1a12;--card:#fff;--acc:#e8561f;--mute:#7a6357;--line:#f4d3c1}
+#dots{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;}
+.hero>div:first-child>*{animation:rise .8s both}
+.hero>div:first-child>:nth-child(2){animation-delay:.15s}
+.hero>div:first-child>:nth-child(3){animation-delay:.3s}
+.hero>div:first-child>:nth-child(n+4){animation-delay:.45s}
+@keyframes rise{from{opacity:0;translate:0 24px}}
+.stats .reveal:nth-child(2),.grid .reveal:nth-child(2){transition-delay:.15s}
+.stats .reveal:nth-child(3),.grid .reveal:nth-child(3){transition-delay:.3s}
+.tl .card::before{animation:pulse 2s infinite}
+@keyframes pulse{from{box-shadow:0 0 0 0 #e8561f88}to{box-shadow:0 0 0 12px #e8561f00}}
+@media(prefers-reduced-motion:reduce),print{.tl .card::before{animation:none!important}}
+@media print{#dots{display:none}}
+.wrap{max-width:1040px;margin:auto;padding:0 20px 60px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;padding:56px 0 30px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.1}
+h2{font-size:24px;margin:44px 0 16px;color:var(--acc)}
+.role{color:var(--acc);font-weight:600;margin:10px 0}
+.mute{color:var(--mute)}
+.btn{display:inline-block;margin:18px 8px 0 0;padding:10px 20px;border-radius:8px;border:2px solid var(--acc);color:var(--acc);text-decoration:none;font-weight:600;transition:transform .2s}
+.btn:first-of-type{background:var(--acc);color:var(--bg)}
+.btn:hover{transform:translateY(-3px)}
+.btn{border-radius:30px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 24px #0002}
+.card{border-radius:20px}
+.num{font-size:34px;font-weight:800;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.tl{border-left:2px solid var(--acc);padding-left:22px}
+.tl .card{margin-bottom:14px;position:relative}
+.tl .card::before{content:"";position:absolute;left:-30px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--acc)}
+ul{padding-left:18px}
+.chips span{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:5px 12px;margin:0 6px 8px 0;font-size:14px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.reveal.on{opacity:1;transform:none}
+.art{width:100%;max-width:360px;justify-self:center}
+.draw{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.5s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.spin{transform-origin:150px 150px;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-14px)}}
+.bounce{animation:bounce 1.8s cubic-bezier(.45,0,.55,1) infinite}
+.bounce .art{display:block;margin:auto}
+@keyframes bounce{50%{transform:translateY(-26px)}}
+@media(max-width:720px){.hero,.c .wrap{grid-template-columns:1fr}.side{position:static}.titleblock{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}.reveal{opacity:1;transform:none}}
+@media print{header{position:static}.reveal{opacity:1;transform:none}}
+
+header{position:sticky;top:0;z-index:9;background:#fff7f1ee;border-bottom:1px solid var(--line)}
+header nav{max-width:1040px;margin:auto;display:flex;gap:18px;padding:12px 20px;overflow-x:auto;white-space:nowrap}
+header a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+header a:hover{color:var(--acc)}
+section{scroll-margin-top:60px}
+a{color:var(--acc)}
+.photo{width:100%;aspect-ratio:4/3;border-radius:14px;border:2px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-size:13px;overflow:hidden;margin-bottom:10px;position:relative;text-align:center}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.about{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:start}
+.about .photo{aspect-ratio:3/4}
+footer{margin-top:50px;text-align:center;color:var(--mute);font-size:14px}
+@media(max-width:720px){.about{grid-template-columns:1fr}.about .photo{max-width:220px}.stats{grid-template-columns:1fr}}
+.stage svg{display:block;width:100%;max-width:420px;margin:auto}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tabs button{font:600 13px "Segoe UI",sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:5px 12px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.slide{display:block;cursor:zoom-in;background:var(--card);font:inherit;padding:0}
+.slide img{animation:fade .6s}
+.slide span{position:absolute;right:6px;bottom:6px;background:#000a;color:#fff;border-radius:10px;padding:1px 8px;font-size:12px}
+@keyframes fade{from{opacity:.2}}
+.wide{margin-bottom:14px}
+.wide .slide{aspect-ratio:16/9;max-width:760px;margin:auto}
+.wide .slide img{object-fit:contain}
+#box{margin:auto;border:0;background:transparent;max-width:96vw;max-height:96vh;color:#fff;text-align:center;overflow:hidden}
+#box::backdrop{background:#000d}
+#box img{display:block;max-width:92vw;max-height:80vh;margin:auto}
+#box p{margin:8px}
+#box button{font-size:18px;background:#fff;color:#222;border:0;border-radius:20px;padding:6px 18px;margin:0 6px;cursor:pointer}
+.minis{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.thumb{width:72px;height:72px;padding:2px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:zoom-in;transition:transform .2s}
+.thumb:hover,.thumb:focus-visible{transform:scale(1.35)}
+.thumb img{display:block;width:100%;height:100%;object-fit:contain}
+#box img{background:#fff}
+.certgrid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:14px}
+.certcard{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:12px 14px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.certcard .peek{display:flex;gap:6px;align-items:center}
+.certcard .peek img{width:40px;height:40px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px}
+.certcard em{font-style:normal;font-size:13px;font-weight:700;color:var(--acc)}
+.certcard .more{margin-top:auto;color:var(--acc);font-weight:600;font-size:14px}
+dialog.group{margin:auto;width:min(560px,92vw);max-height:86vh;border:1px solid var(--line);border-radius:20px;padding:22px;color:var(--ink)}
+dialog.group::backdrop{background:#0009}
+dialog.group h3{margin-top:0}
+.close{margin-top:16px;border:0;border-radius:20px;background:var(--acc);color:#fff;padding:8px 22px;cursor:pointer}
+@media(max-width:720px){.certgrid{grid-template-columns:1fr 1fr}.certcard .peek img{width:28px;height:28px}}
+@media(max-width:440px){.certgrid{grid-template-columns:1fr}}
+.certcard .head{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%}
+.certcard .count{font-size:13px;font-weight:700;color:var(--acc);border:1px solid var(--line);border-radius:20px;padding:1px 9px;white-space:nowrap}
+.skillgrid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:14px}
+.skill{padding:14px}
+.card{border-top:4px solid var(--acc)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tool{display:flex;align-items:center;gap:8px;min-height:32px;padding:4px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:14px "Segoe UI",system-ui,sans-serif;text-align:left}
+span.tool{padding-left:10px}
+button.tool{cursor:pointer}
+button.tool:hover,button.tool:focus-visible{border-color:var(--acc);background:#fff1e9}
+.tool img{width:22px;height:22px;object-fit:contain}
+.hint{font-size:13px;margin-top:8px}
+#peek{position:fixed;z-index:20;width:220px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px #0004;text-align:center;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .2s}
+#peek.on{visibility:visible;opacity:1}
+#peek img{width:100%;height:180px;object-fit:contain}
+#peek p{font-size:13px;font-weight:600}
+@media(max-width:720px){.skillgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:440px){.skillgrid{grid-template-columns:1fr;grid-auto-rows:auto}}
+/* phone fixes */
+header nav{scrollbar-width:none}
+header nav::-webkit-scrollbar{display:none}
+dialog.group form{position:sticky;bottom:-22px;background:#fff;padding:10px 0;margin:0 0 -22px}
+@media(max-width:720px){
+header nav{gap:4px;padding:2px 12px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+header nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
+header nav a:last-child{margin-right:40px}
+.about .photo{margin-inline:auto}
+.tabs button,#box button,dialog.group .close{min-height:44px;min-width:44px}
+.tool{min-height:40px}
+}
+/* whole photo, with a soft copy of it filling the rest of the frame */
+.slide{position:relative;overflow:hidden;isolation:isolate}
+.slide::before{content:"";position:absolute;inset:-20px;background:var(--bg) center/cover;filter:blur(16px) brightness(.85);z-index:-1}
+.slide img,.wide .slide img{object-fit:contain}
+#box.fill img{width:92vw;height:80vh;object-fit:contain;background:none}
+.brand{display:flex;gap:18px;align-items:center}
+.brand img{flex:none;width:96px;height:auto}
+.brand p{margin:0}
+@media(max-width:440px){.brand{flex-direction:column;text-align:center}}
+.stats .yt{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
+.stats .yt img{width:72px;height:auto;flex:none}
+.stats .yt span span{display:block}
+/* About: photo and text end at the same height */
+.about{grid-template-columns:280px 1fr;align-items:stretch}
+.about .photo{aspect-ratio:auto;height:100%;min-height:370px;margin:0}
+.about .photo img{object-position:center top}
+.story p+p{margin-top:10px}
+@media(max-width:960px){.about{grid-template-columns:1fr}.about .photo{aspect-ratio:3/4;height:auto;min-height:0;width:100%;max-width:240px;margin-inline:auto}}
+.story a{color:var(--acc);font-weight:600}
+.tabs{flex-wrap:nowrap;gap:8px}
+.tabs button{width:44px;height:44px;min-width:0;padding:0;border-radius:50%;display:grid;place-items:center;flex:none}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hero .post{font-weight:600;margin:2px 0 6px}
+.interests ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:10px 0 0}
+.interests li{border:1px solid var(--line);border-radius:10px;padding:4px 12px;font-size:14px}
+.interests{margin-bottom:14px}
+</style>
+</head>
+<body>
+<canvas id="dots" aria-hidden="true"></canvas>
+<div id="peek" aria-hidden="true"><img alt=""><p></p></div>
+<dialog id="box" aria-label="Photo viewer"><img alt=""><p></p><button type="button" data-d="-1" aria-label="Previous photo">&#8249;</button><button type="button" data-d="0">Close</button><button type="button" data-d="1" aria-label="Next photo">&#8250;</button></dialog>
+<header><nav aria-label="Sections"><a href="#top">Home</a><a href="#about">About</a><a href="#exp">Experience</a><a href="#skills">Skills</a><a href="#certs">Certifications</a><a href="#edu">Education</a><a href="#projects">Research</a><a href="#courses">Courses</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav></header>
+<main class="wrap" id="top"></main>
+<script>
+const $=(t,a)=>a.map(t).join("");
+const card=(h,p)=>`<div class="card reveal"><b>${h}</b><div class="mute">${p}</div></div>`;
+const sec=(id,title,html)=>`<section id="${id}"><h2>${title}</h2>${html}</section>`;
+const photo=(file,label)=>`<div class="photo">${label}<img src="images/${file}" alt="${label}" onerror="this.remove()"></div>`;
+const COUNTS=[88, 1, 13, 7, 2, 12, 3, 10, 2, 7, 2, 12, 4, 5, 2];
+const HI=["g0-1","g0-2","g0-3","g0-4","g0-5","g0-6","g0-7","g0-8","g0-9","g0-10","g0-11","g0-12","g0-13","g2-1","g2-2","g2-3","g2-4","g2-5","g2-6","g2-7","g2-8","g2-9","g2-10","g2-11","g2-12","g2-13","g3-1","g3-2","g3-3","g3-4","g3-5","g3-6","g3-7","g4-1","g4-2","g5-1","g5-2","g5-3","g5-4","g5-5","g5-6","g5-7","g5-8","g5-9","g5-10","g5-11","g5-12","g6-1","g6-2","g6-3","g7-1","g7-2","g7-3","g7-4","g7-5","g7-6","g7-7","g7-8","g7-9","g7-10","g8-1","g8-2","g9-1","g9-2","g9-3","g9-4","g9-5","g9-6","g9-7","g11-1","g11-2","g11-3","g11-4","g11-5","g11-6","g11-7","g11-8","g11-9","g11-10","g11-11","g11-12","g12-1","g12-2","g12-3","g12-4","g13-4","g13-5","g14-2"];
+const pic=(g,i)=>"images/"+(g===0?HI[i-1]:`g${g}-${i}`)+".jpg";
+const show=(g,label)=>`<button type="button" class="photo slide" data-g="${g}" data-i="1" style="--bg:url('${pic(g,1)}')" aria-label="Enlarge photo: ${label}"><img src="${pic(g,1)}" alt="${label}" loading="lazy"><span>1 / ${COUNTS[g]}</span></button>`;
+const CERTS=["SOLIDWORKS Professional: CAD Design", "SOLIDWORKS Professional: Sheet Metal", "SOLIDWORKS Professional: Drawing Tools", "DraftSight Professional", "SOLIDWORKS Associate: CAD Design", "SOLIDWORKS Associate: Additive Manufacturing", "SOLIDWORKS Associate: Simulation", "SOLIDWORKS Associate: Electrical", "SOLIDWORKS Associate: Sustainability", "Collaborative Designer for SOLIDWORKS", "SOLIDWORKS Associate: 3D Creator", "SOLIDWORKS Associate: 3D Mold Creator", "SOLIDWORKS Associate: 3D Sculptor", "DraftSight Associate", "3DSwymer Associate", "PTC University Certified: Associate", "PTC Creo Certified: User", "PTC Instructor: Basic Design, Pro/ENGINEER (2010)", "PTC Instructor: Advanced Design, Pro/ENGINEER (2010)", "Solid Modelling using Pro/ENGINEER (2005)", "AutoCAD for Design and Drafting Exam Prep (Coursera)", "AutoCAD course, Krishna Computer Systems (2005)", "Autodesk Fusion CAM Fundamentals (2026)", "Teaching and Learning for the 21st Century", "Global MOOC on the Ethics of AI", "Interactive Educational Apps with Generative AI", "ICT Application in Teaching and Learning (2020)", "Fuel Injection Technology workshop (2007)"];
+const CUT=[0,4,15,20,23,27,28];
+const PICS={"AutoCAD":0,"PTC Creo":2,"SOLIDWORKS":3,"Autodesk Fusion":4,"SSCNC":12,"Predator Virtual CNC":13,"Haas ST-10 turning center":6,"Haas Mini Mill":6,"Semix waterjet":7,"Boxford metal laser":8,"TTC 450 CNC router":9,"Lathe":5,"Milling":5,"Drilling":5,"Grinding":5,"Bandsaws":5,"Shearing and bending":5,"Ultimaker S5":10,"Formlabs resin":11,"Google Classroom":14,"D2L":15,"Moodle":16,"Camtasia / Snagit":17};
+const link=(u,t)=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${t}</a>`;
+
+const exp=[
+["Mechanical Instructor","University of Doha for Science and Technology, Qatar","Jan 2023 – Present",["In charge of the Mechanical Workshop Laboratory","Teaches Applied CNC & CAM, Machine Shop Practice, and Health and Safety in the Workplace","Teaches Environmental Awareness & Ethics and Strength of Materials","Guides capstone and final-year projects"]],
+["Mechanical Trainer","University of Technology and Applied Sciences, Nizwa, Oman","Sep 2016 – Dec 2022",["Laboratories: Mechanical Workshop, Manufacturing Processes, CNC, Hydraulics and Pneumatics","Taught Engineering Graphics, AutoCAD, SOLIDWORKS and Machine Drawing","Project steering committee; laboratory maintenance, safety and inventory"]],
+["Head of Training & Development","DMW CNC Centre, Perundurai, India","May 2012 – Sep 2013 · Jun 2015 – Sep 2016",["Technical seminars for ITI, Diploma and B.E. students","Customized CAD/CAM and CNC training programs","Course material for AutoCAD, Creo and CNC programming"]],
+["PTC Authorised Trainer","DMW CNC Centre, India","May 2010 – May 2012",["PTC Creo and AutoCAD training","Refresher and short-term programs for industry professionals"]],
+["Vocational Trainer","DMW CNC Centre, India","Aug 2009 – May 2010",["Conventional machining, CNC programming, quality control and technical drawing","Coordinated industrial visits"]]];
+const skills=[
+["CAD and drafting",["AutoCAD","PTC Creo","SOLIDWORKS","Autodesk Fusion"]],
+["Analysis and simulation",["ANSYS Workbench","SSCNC","Predator Virtual CNC"]],
+["CNC and cutting",["Haas ST-10 turning center","Haas Mini Mill","Semix waterjet","Boxford metal laser","TTC 450 CNC router"]],
+["Conventional machines",["Lathe","Milling","Drilling","Grinding","Bandsaws","Shearing and bending"]],
+["Additive manufacturing",["Ultimaker S5","Formlabs resin"]],
+["Teaching tools",["Google Classroom","D2L","Moodle","Camtasia / Snagit"]]];
+const certs=[
+["SOLIDWORKS Professional",["CAD Design Professional (CSWP)","Sheet Metal Professional (CSWP-SMTL)","Drawing Tools Professional","DraftSight Professional"]],
+["SOLIDWORKS Associate",["Design Associate (CSWA)","Additive Manufacturing","Simulation","Electrical","Sustainability","Collaborative Designer","xDesign","xMold","xShape","DraftSight","3DSwymer"]],
+["PTC Creo",["Creo Product Proficiency","Creo Qualified Role: Design Engineer I","Creo User Exam: Associate","Basic Design, Pro/ENGINEER Wildfire","Advanced Design, Pro/ENGINEER Wildfire","Solid Modelling, Pro/ENGINEER"]],
+["Autodesk",["AutoCAD for Design and Drafting Prep","AutoCAD","Fusion CAM","Fusion Sketching and Part Modeling","Fusion CAD Fundamentals"]],
+["Teaching and AI",["Teaching and Learning for the 21st Century","Global MOOC on Ethics of AI","Building Interactive Educational Apps with Generative AI","ICT Application in Teaching and Learning (2020)"]],
+["Industry training",["CNC Operation, Makino, Bangalore (2012)","Fuel Injection Technology workshop (2007)"]]];
+const edu=[["M.E. CAD/CAM Engineering","Surya Engineering College, Anna University"],["B.E. Mechanical Engineering","K.S.R. College of Engineering, Anna University"],["Diploma in Mechanical Engineering","Thiru Ramakrishna Nallami Polytechnic College"]];
+const gallery=["B.E. at K.S.R. College of Engineering, 2009","Guest lecture, Erode Sengunthar Engineering College, 2013","Guest lecture, Annai College of Polytechnic, 2013","DMW course for polytechnic colleges","Campus recruitment drive, Maharaja Engineering College, 2014","Guest lecture, Kongunadu Polytechnic College, 2014","Skills exam assessor, Government ITI Coimbatore, 2014","CNC training, Sri Rajiv Gandhi Polytechnic College, 2014","Seminar, Kongunadu College of Engineering & Technology, 2014","Guest lecture, Thevanesam Erudhaya Ammal Polytechnic, 2014","Mecspark inaugural, Sasurie College of Engineering, 2016","Guest lecture, Aravindar Polytechnic College, 2016","UTAS Oman, 2016–2022","DMW CNC Centre, India, 2009–2016"];
+const gear=`<div class="stage"><svg id="stage" viewBox="0 0 320 280" role="img" aria-label="Animation: CNC milling, CNC turning, waterjet cutting, laser cutting, 3D printing and CAD drawing"></svg><div class="tabs">${[["CNC milling","M9 3h6v9H9zM9 6l6 3M9 9l6 3M3 16h18v5H3z"],["CNC turning","M3 6h4v12H3zM7 8h7v8H7zM14 10h6v4h-6zM14 8l3-5h3"],["Waterjet cutting","M8 2h8v5l-3 4h-2L8 7zM12 13c2 3 3 4 3 5.500a3 3 0 0 1-6 0c0-1.500 1-2.500 3-5.500z"],["Laser cutting","M8 2h8l-4 7zM12 9v8M12 18l-6 3M12 18l6 3M12 18v4M7 16h-3M17 16h3"],["3D printing","M9 3h6v5l-3 3-3-3zM5 14h14M5 17.500h14M5 21h14"],["CAD design","M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"]].map(([t,d],i)=>`<button type="button" data-s="${i}" title="${t}" aria-label="${t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`).join("")}</div></div>`;
+
+document.getElementById("top").innerHTML=
+`<div class="hero"><div><h1>Sridhar Mohanasundararajan</h1><p class="role">Mechanical Engineering Educator | CAD/CAM, CNC & Advanced Manufacturing</p><p class="post">Mechanical Instructor, University of Doha for Science and Technology, Qatar</p><p class="mute">15+ years in CAD/CAM, CNC machining and advanced manufacturing across India, Oman and Qatar.</p><a class="btn" href="#exp">View experience</a><a class="btn" href="#contact">Contact me</a><a class="btn" href="CV_Sridhar_Mohanasundararajan.pdf" download>Download CV</a></div>${gear}</div>
+<div class="stats">${$(([n,s,l])=>`<div class="card reveal"><div class="num"><span data-n="${n}">0</span>${s}</div><div class="mute">${l}</div></div>`,[[15,"+","years of experience"],[3,"","countries: India, Oman, Qatar"]])}<a class="card reveal yt" href="https://www.cadcamtamil.in/" target="_blank" rel="noopener"><img src="images/cadcamtamil-logo.png" alt="Cad Cam Tamil" width="72" height="67"><span><span class="num">67K+</span><span class="mute">Cad Cam Tamil subscribers</span></span></a></div>`
++sec("about","About me",`<div class="about">${photo("photo.jpg","Profile photo")}<div class="card reveal story"><p>I am a mechanical engineering professional and educator from Tamil Nadu, India, with over 15 years of combined industry and teaching experience across India, Oman and Qatar. I hold an M.E. in CAD/CAM Engineering from Anna University.</p><p>I began my career at DMW CNC Centre, the training division of DMW CNC Solutions India Pvt. Ltd. Working in several roles there gave me broad hands-on experience in CNC machining, CAD/CAM and industry-oriented skill development. My last role was Head of Training and Development, where I designed and delivered training programs matched to real manufacturing needs.</p><p>I then spent over six years at the University of Technology and Applied Sciences, Nizwa, Oman, with a strong focus on practical learning and manufacturing technologies. I now work at the University of Doha for Science and Technology, Qatar, where I teach, run laboratory training and take part in applied research.</p><p>My research interests include CNC machining, abrasive waterjet cutting, laser cutting, surface texturing and eco-friendly manufacturing. I founded the <a href="https://www.cadcamtamil.in/" target="_blank" rel="noopener">Cad Cam Tamil</a> platform to make mechanical engineering, CAD/CAM and manufacturing concepts accessible to students and professionals.</p><p class="mute">Languages: English, Tamil</p></div></div>`)
++sec("exp","Experience",`<div class="tl">${$(e=>`<div class="card reveal"><b>${e[0]}</b> <span class="mute">· ${e[2]}</span><div class="role">${e[1]}</div><ul>${$(x=>`<li>${x}</li>`,e[3])}</ul></div>`,exp)}</div>`)
++sec("skills","Skills",`<div class="skillgrid">${$(([t,l])=>`<div class="card reveal skill"><b>${t}</b><div class="tools">${$(x=>x in PICS?`<button type="button" class="tool" data-pic="${PICS[x]}" data-name="${x}"><img src="images/skill-${PICS[x]}.jpg" alt="" loading="lazy">${x}</button>`:`<span class="tool">${x}</span>`,l)}</div></div>`,skills)}</div><p class="mute hint">Point at or tap a tool to see its picture.</p>`)
++sec("certs","Certifications",`<div class="certgrid">${certs.map(([t,l],k)=>{const n=CUT[k+1]-CUT[k];return `<button type="button" class="card reveal certcard" data-g="${k}" aria-haspopup="dialog"><span class="head"><b>${t}</b><span class="count">${l.length} &rsaquo;</span></span><span class="peek">${CERTS.slice(CUT[k],CUT[k]+Math.min(n,4)).map((x,j)=>`<img src="images/cert-${CUT[k]+j+1}.jpg" alt="" loading="lazy">`).join("")}${n>4?`<em>+${n-4}</em>`:""}</span></button>`}).join("")}</div>${link("https://www.credly.com/users/sridhar.m","Verify badges on Credly")}${certs.map(([t,l],k)=>`<dialog class="group" aria-label="${t}"><h3>${t}</h3><ul>${$(x=>`<li>${x}</li>`,l)}</ul><div class="minis">${CERTS.map((n,i)=>i>=CUT[k]&&i<CUT[k+1]?`<button type="button" class="thumb" data-c="${i}" title="${n}" aria-label="Enlarge certificate: ${n}"><img src="images/cert-${i+1}.jpg" alt="${n}" loading="lazy"></button>`:"").join("")}</div><form method="dialog"><button class="close">Close</button></form></dialog>`).join("")}`)
++sec("edu","Education",`<div class="grid">${$(c=>card(...c),edu)}</div>`)
++sec("projects","Research",`<div class="card reveal interests"><b>Research interests</b><ul><li>CNC machining</li><li>Abrasive waterjet cutting</li><li>Laser cutting</li><li>Surface texturing</li><li>Eco-friendly manufacturing</li></ul></div><p class="card reveal">Peer reviewer for Alexandria Engineering Journal.</p>${link("https://orcid.org/0009-0004-9278-147X","ORCID profile")}`)
++sec("courses","Courses",`<div class="card reveal brand"><a href="https://www.cadcamtamil.in/" target="_blank" rel="noopener"><img src="images/cadcamtamil-logo.png" alt="Cad Cam Tamil logo" width="96" height="90"></a><p>Free, practical engineering tutorials with 67K+ subscribers and 1,347+ videos: AutoCAD, Creo, SOLIDWORKS, Fusion, CATIA V5, CNC, Engineering Graphics and Production Drawing.</p></div>${link("https://www.youtube.com/@CadCamTamil","YouTube: Tamil")}${link("https://www.youtube.com/cadcamengg","YouTube: English")}${link("https://www.udemy.com/user/cad-cam-tamil","Udemy")}${link("https://www.cadcamtamil.in/","Cad Cam Tamil")}`)
++sec("gallery","Gallery",`<div class="card reveal wide">${show(0,"Highlights")}</div><div class="grid">${gallery.map((t,i)=>`<figure class="card reveal">${show(i+1,t)}<figcaption>${t}</figcaption></figure>`).join("")}</div>`)
++sec("contact","Contact",`<p class="card reveal">I welcome enquiries about training, research collaboration and guest lectures.<br><a href="mailto:sridhar@cadcamtamil.in">sridhar@cadcamtamil.in</a><br><span class="mute">Based in Doha, Qatar</span></p>${link("https://calendar.google.com/calendar/appointments/schedules/AcZssZ27_GKmy-EJXFOolpHaH1QVceTIOmp-p3JPxDRpG0sp8yrKm9l9e6YmQwMvM1yjRug4pc6L3yT-?gv=true","Request a meeting")}${link("https://www.linkedin.com/in/sridharm/","LinkedIn")}`)
++`<footer>© ${new Date().getFullYear()} Sridhar M. All rights reserved.</footer>`;
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("on");io.unobserve(e.target);
+ e.target.querySelectorAll("[data-n]").forEach(el=>{const n=+el.dataset.n,t0=performance.now();const step=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1200));el.textContent=Math.round(n*p);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}));
+document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
+// gallery: each frame changes by itself while on screen; click to enlarge
+const box=document.getElementById("box"),big=box.querySelector("img"),slides=[...document.querySelectorAll(".slide")];
+let cur=null,onscreen=new Set();
+function go(el,i){const g=+el.dataset.g,n=COUNTS[g];i=(i-1+n)%n+1;el.dataset.i=i;
+ const img=el.querySelector("img"),next=img.cloneNode();next.loading="eager";next.src=pic(g,i);
+ next.decode().catch(()=>{}).then(()=>{if(+el.dataset.i===i){el.querySelector("img").replaceWith(next);el.style.setProperty("--bg",`url('${pic(g,i)}')`);el.querySelector("span").textContent=i+" / "+n}})}
+const see=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?onscreen.add(e.target):onscreen.delete(e.target)));
+slides.forEach(el=>see.observe(el));
+let tick=0;setInterval(()=>{tick++;if(box.open||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ slides.forEach((el,k)=>{if(onscreen.has(el)&&(tick+k)%4===0&&!el.matches(":hover"))go(el,+el.dataset.i+1)})},900);
+const thumbs=[...document.querySelectorAll(".thumb")];
+thumbs.forEach(el=>el.onclick=()=>{cur=el;view();box.showModal()});
+// skills: show the tool's picture beside it
+const peek=document.getElementById("peek");
+function showPic(el){peek.querySelector("img").src=`images/skill-${el.dataset.pic}.jpg`;peek.querySelector("p").textContent=el.dataset.name;peek.classList.add("on");
+ const r=el.getBoundingClientRect(),w=peek.offsetWidth,h=228;
+ peek.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+"px";peek.style.top=(r.top-h-8>50?r.top-h-8:r.bottom+8)+"px"}
+const hidePic=()=>peek.classList.remove("on");
+document.querySelectorAll("button.tool").forEach(el=>{el.onpointerenter=e=>{if(e.pointerType==="mouse")showPic(el)};el.onpointerleave=e=>{if(e.pointerType==="mouse")hidePic()};el.onfocus=el.onclick=()=>showPic(el);el.onblur=hidePic});
+addEventListener("scroll",hidePic,{passive:true});addEventListener("keydown",e=>{if(e.key==="Escape")hidePic()});
+const groups=[...document.querySelectorAll("dialog.group")];
+document.querySelectorAll(".certcard").forEach(el=>el.onclick=()=>groups[+el.dataset.g].showModal());
+groups.forEach(d=>d.onclick=e=>{if(e.target===d)d.close()});
+function view(){box.classList.toggle("fill",!cur.classList.contains("thumb"));if(cur.classList.contains("thumb")){const i=+cur.dataset.c;big.src=`images/cert-${i+1}.jpg`;big.alt=CERTS[i];box.querySelector("p").textContent=CERTS[i]+" ("+(i+1)+" / "+CERTS.length+")";return}const g=+cur.dataset.g,i=+cur.dataset.i;big.src=pic(g,i);big.alt=cur.querySelector("img").alt;box.querySelector("p").textContent=big.alt+" ("+i+" / "+COUNTS[g]+")"}
+function step(d){if(cur.classList.contains("thumb"))cur=thumbs[(+cur.dataset.c+d+CERTS.length)%CERTS.length];else go(cur,+cur.dataset.i+d);view()}
+slides.forEach(el=>el.onclick=()=>{cur=el;view();box.showModal()});
+box.onclick=e=>{const d=e.target.dataset.d;if(d==="0"||e.target===box)box.close();else if(d)step(+d)};
+box.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+let sx=null;big.addEventListener("pointerdown",e=>{sx=e.clientX});big.addEventListener("pointerup",e=>{if(sx!==null&&Math.abs(e.clientX-sx)>40)step(e.clientX<sx?1:-1);sx=null});
+big.draggable=false;big.style.touchAction="pan-y";
+
+// hero: milling, turning, waterjet, laser, 3D printing and CAD drawing take turns
+const stage=document.getElementById("stage"),tabs=[...document.querySelectorAll(".tabs button")];
+const C="var(--acc)",ink="#2b1a12",line=(d,w=2,c=C,x="")=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${x}/>`;
+const PART="M60 200V120H110V80H190Q230 80 230 120V150H260V200Z";
+const probe=document.createElementNS("http://www.w3.org/2000/svg","path");probe.setAttribute("d",PART);
+const clamp=v=>Math.max(0,Math.min(1,v));
+const scenes=[
+ p=>{const L=probe.getTotalLength(),q=probe.getPointAtLength(L*p),a=p<1?p*9000:0;
+  return `<rect x="40" y="60" width="240" height="160" rx="4" fill="#f4d3c1"/>`
+  +line(PART,2,"#b9856c",'stroke-dasharray="5 5"')
+  +line(PART,7,"#fff",`pathLength="1" stroke-dasharray="${p} 1"`)+line(PART,2,C,`pathLength="1" stroke-dasharray="${p} 1"`)
+  +`<g transform="translate(${q.x} ${q.y}) rotate(${a})"><circle r="15" fill="#fff" stroke="${ink}" stroke-width="2"/>${line("M-15 0H15M0-15V15",3,ink)}<circle r="4" fill="${C}"/></g>`
+  +`<text x="40" y="250" font-size="13" fill="${ink}">G01  X${Math.round(q.x)}  Y${Math.round(280-q.y)}  F250</text>`},
+ // lathe: three turning passes on a bar, X is diameter in mm, Z0 is the right face (2px = 1mm)
+ p=>{const FACE=270,CY=130,R=60,cuts=[[50,120],[40,120],[30,60]],k=Math.min(2,Math.floor(p*3)),f=p>=1?1:p*3-k,[r,len]=cuts[k];
+  const cutting=f<.75,done=clamp(f/.75),back=clamp((f-.75)/.25),z=len*done;
+  const made=cuts.slice(0,k).concat([[r,z]]),xs=[...new Set([70,FACE,...made.map(c=>FACE-c[1])])].sort((a,b)=>a-b);
+  let s="";for(let i=0;i<xs.length-1;i++){const a=xs[i],b=xs[i+1],rr=Math.min(R,...made.filter(c=>FACE-c[1]<=a+.01).map(c=>c[0]));
+   s+=`<rect x="${a}" y="${CY-rr}" width="${b-a}" height="${2*rr}" fill="${rr<R?"#ff8a3d":"#b9856c"}" stroke="${ink}" stroke-width="1.2"/>`}
+  for(let i=0;i<3;i++){const y=CY-24+((p*900+i*16)%48);s+=line(`M72 ${y}H${FACE-2}`,1,"#fff",'opacity=".35"')}
+  const tx=cutting?FACE-z:FACE-len+(len+14)*back,ty=cutting?CY-r:CY-r-20*Math.sin(Math.PI*Math.min(1,back*1.1))-6*back;
+  s+=`<rect x="30" y="${CY-78}" width="40" height="156" rx="6" fill="${ink}"/><rect x="70" y="${CY-72}" width="14" height="20" fill="#7a6357"/><rect x="70" y="${CY+52}" width="14" height="20" fill="#7a6357"/>`
+   +line(`M20 ${CY}H300`,1,ink,'stroke-dasharray="12 4 3 4" opacity=".6"')
+   +`<g transform="translate(${tx} ${ty})"><path d="M0 0L12-14H26V-52H4V-18Z" fill="#7a6357"/><path d="M0 0L5-13L14-10Z" fill="#ffd23f" stroke="${ink}"/></g>`;
+  if(cutting&&done>.02&&done<1)s+=line(`M${tx-3} ${ty-3}q-14-8-8-20q10-6 10 6`,2,C);
+  return s+`<text x="40" y="236" font-size="13" fill="${ink}">G96  S180  M03   (pass ${k+1} of 3)</text>`
+   +`<text x="40" y="256" font-size="13" fill="${ink}">${cutting?`G01  X${(r).toFixed(1)}  Z-${(z/2).toFixed(1)}  F0.2`:`G00  X${(r+4).toFixed(1)}  Z2.0`}</text>`},
+ // abrasive waterjet, side view: the jet passes through a thick plate into the catcher tank
+ p=>{const x=60+200*p,on=p<1,w=p*7000;let s=`<rect x="30" y="168" width="260" height="56" fill="#8ecae6" opacity=".55"/>`+line("M30 150V224H290V150",4,ink);
+  s+=`<rect x="50" y="130" width="220" height="34" fill="#b9856c" stroke="${ink}" stroke-width="1.5"/>`;
+  s+=`<rect x="60" y="130" width="${x-60}" height="34" fill="#ff8a3d" opacity=".35"/>`+line(`M60 131H${x}M60 163H${x}`,1,ink,'opacity=".3"')+line(`M${x} 130V164`,3,"#fff");
+  if(on){s+=line(`M${x} 96V205`,3,"#1d8fd1",`stroke-dasharray="9 3" stroke-dashoffset="${-w/8}"`);
+   for(let i=0;i<8;i++){const t=(p*40+i/8)%1,d=i%2?1:-1;
+    s+=`<circle cx="${x+d*(4+22*t)}" cy="${128-26*t+30*t*t}" r="${2.4*(1-t)+.6}" fill="#1d8fd1"/><circle cx="${x+d*(3+14*t)}" cy="${170+38*t}" r="${2*(1-t)+.5}" fill="#1d8fd1"/>`}}
+  s+=line("M40 42H280",5,ink)+`<g transform="translate(${x} 0)"><rect x="-18" y="36" width="36" height="28" rx="4" fill="#7a6357"/><path d="M-9 64H9L5 92H-5Z" fill="${ink}"/><rect x="-2.5" y="92" width="5" height="6" fill="#ffd23f"/></g>`;
+  return s+`<text x="40" y="256" font-size="13" fill="${ink}">Waterjet + abrasive   X${(x-60).toFixed(1)}  F120</text>`},
+ // laser, top view: two holes first, then the outline, so the part stays put until the end
+ p=>{const cut=[["M128 140a18 18 0 1 0 -36 0a18 18 0 1 0 36 0",0,.2],["M228 140a18 18 0 1 0 -36 0a18 18 0 1 0 36 0",.2,.4],["M60 140Q60 85 115 90L160 105L205 90Q260 85 260 140Q260 195 205 190L160 175L115 190Q60 195 60 140Z",.4,1]];
+  let s=`<rect x="36" y="56" width="248" height="168" rx="4" fill="#5b4a42"/>`,head=null;
+  for(const [d,a,b] of cut){const q=clamp((p-a)/(b-a));if(!q)continue;
+   s+=line(d,6,"#ff8a3d",`pathLength="1" stroke-dasharray="${q} 1" opacity=".4"`)+line(d,2,"#ffd23f",`pathLength="1" stroke-dasharray="${q} 1"`);
+   if(q<1){probe.setAttribute("d",d);head=probe.getPointAtLength(probe.getTotalLength()*q);probe.setAttribute("d",PART)}}
+  if(head){for(let i=0;i<9;i++){const t=(p*55+i/9)%1,g=i*2.4+p*30,l=6+26*t;
+     s+=line(`M${head.x+Math.cos(g)*l} ${head.y+Math.sin(g)*l}l${Math.cos(g)*6*(1-t)} ${Math.sin(g)*6*(1-t)}`,1.6,i%3?"#ffd23f":"#fff")}
+   s+=`<circle cx="${head.x}" cy="${head.y}" r="12" fill="#ff3b1f" opacity=".3"/><circle cx="${head.x}" cy="${head.y}" r="4" fill="#fff"/><circle cx="${head.x}" cy="${head.y}" r="20" fill="none" stroke="#c9b8b0" stroke-width="3"/>`}
+  return s+`<text x="40" y="256" font-size="13" fill="${ink}">${head?`Laser cutting   X${Math.round(head.x-36)}  Y${Math.round(224-head.y)}`:"Laser cutting   part complete"}</text>`},
+ p=>{const N=16,h=9,done=p*N,n=Math.floor(done),f=done-n;let s="";
+  const w=i=>i<4?170:i<12?90:130;
+  for(let i=0;i<n;i++)s+=`<rect x="${160-w(i)/2}" y="${220-(i+1)*h}" width="${w(i)}" height="${h-1.5}" rx="3" fill="${C}" opacity="${i%2?.75:1}"/>`;
+  let x=160,y=220-N*h;
+  if(n<N){const dir=n%2?1-f:f;x=160-w(n)/2+w(n)*dir;y=220-(n+1)*h;s+=`<rect x="${n%2?x:160-w(n)/2}" y="${y}" width="${w(n)*f}" height="${h-1.5}" rx="3" fill="#ff8a3d"/>`}
+  return s+`<rect x="40" y="220" width="240" height="10" rx="3" fill="${ink}"/>`+line("M40 40H280M40 230V30M280 230V30",4,ink)
+  +`<g transform="translate(${x} ${y})"><path d="M-16-30H16V-12L4-2H-4L-16-12Z" fill="#7a6357"/>${line(`M0-30V${40-y}`,3,"#7a6357")}</g>`
+  +`<text x="40" y="256" font-size="13" fill="${ink}">Layer ${Math.min(N,n+1)} / ${N}</text>`},
+ p=>{const d=clamp(p/.55),s=clamp((p-.55)/.35),draw=`pathLength="1" stroke-dasharray="${d} 1"`;
+  const flat=line("M70 190V90H130V130H250V190Z",2.5,C,draw)+line("M70 215H250M70 205V225M250 205V225M45 90V190M35 90H55M35 190H55",1,ink,draw)
+   +`<text x="160" y="232" font-size="12" text-anchor="middle" fill="${ink}" opacity="${d}">180</text>`
+   +`<text x="34" y="140" font-size="12" text-anchor="middle" fill="${ink}" opacity="${d}" transform="rotate(-90 34 140)">100</text>`;
+  const face=(pts,c)=>`<polygon points="${pts}" fill="${c}" stroke="${ink}" stroke-width="1.5" stroke-linejoin="round"/>`;
+  const solid=face("70,90 130,90 180,60 120,60","#ffb27a")+face("130,90 130,130 180,100 180,60","#c8440f")+face("130,130 250,130 300,100 180,100","#ffb27a")
+   +face("250,130 250,190 300,160 300,100","#c8440f")+face("70,190 70,90 130,90 130,130 250,130 250,190","#e8561f");
+  return `<g opacity="${1-s}">${flat}</g><g opacity="${s}" transform="translate(-20 ${10*(1-s)})">${solid}</g>`
+   +`<text x="40" y="258" font-size="13" fill="${ink}">${s?"Extrude → 3D model":"2D sketch and dimensions"}</text>`}];
+let scene=0,t0=performance.now();const still2=matchMedia("(prefers-reduced-motion: reduce)");
+function pick(i){scene=i;t0=performance.now();tabs.forEach((b,k)=>b.setAttribute("aria-pressed",k===i))}
+tabs.forEach(b=>b.onclick=()=>pick(+b.dataset.s));
+function play(t){let e=t-t0;if(e>7000&&!still2.matches){pick((scene+1)%scenes.length);e=0}
+ stage.innerHTML=scenes[scene](still2.matches?1:clamp(e/5500));requestAnimationFrame(play)}
+pick(0);requestAnimationFrame(play);
+
+// evenly spaced dot-paper grid; dots move aside from the mouse or finger
+const cv=document.getElementById("dots"),cx=cv.getContext("2d"),still=matchMedia("(prefers-reduced-motion: reduce)");
+const GAP=28;let W,H,dots=[],mx=-999,my=-999;
+function size(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);
+ dots=[];for(let y=GAP/2;y<H;y+=GAP)for(let x=GAP/2;x<W;x+=GAP)dots.push({x,y,ox:0,oy:0})}
+function frame(){cx.clearRect(0,0,W,H);
+ for(const d of dots){let tx=0,ty=0;
+  if(!still.matches){const dx=d.x-mx,dy=d.y-my,l=Math.hypot(dx,dy);if(l<110&&l>0){const f=(110-l)*.4;tx=dx/l*f;ty=dy/l*f}}
+  d.ox+=(tx-d.ox)*.12;d.oy+=(ty-d.oy)*.12;
+  cx.fillStyle="rgba(232,86,31,"+(Math.hypot(d.ox,d.oy)>3?.7:.3)+")";
+  cx.beginPath();cx.arc(d.x+d.ox,d.y+d.oy,1.6,0,7);cx.fill()}
+ requestAnimationFrame(frame)}
+addEventListener("resize",size);
+addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY});
+for(const t of ["pointerup","pointercancel"])addEventListener(t,e=>{if(e.pointerType!=="mouse")mx=my=-999});
+document.documentElement.addEventListener("mouseleave",()=>{mx=my=-999});
+size();frame();
+</script>
+</body>
+</html>

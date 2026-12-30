@@ -20,6 +20,8 @@ summary{cursor:pointer;font-weight:600;font-size:18px;margin:-8px -12px;padding:
 summary:hover,summary:focus-visible{background:#ffe9dc}
 details[open]>summary{margin-bottom:6px;background:#ffe9dc}
 label{display:block;font-size:14px;margin:10px 0 2px;color:#8a5a43}
+.part{display:flex;gap:6px;align-items:center;margin:6px 0}
+.part span{margin-right:auto}
 #find{box-sizing:border-box;width:100%;font:inherit;font-size:18px;padding:12px 16px;border:2px solid #e5561d;border-radius:30px}
 input[type=text],input[type=password],textarea{box-sizing:border-box;width:100%;font:inherit;padding:8px;border:1px solid #d9b8a5;border-radius:8px}
 .bar{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin:6px 0}
@@ -66,7 +68,7 @@ const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(t
 const changed=()=>{dirty=true;$("save").disabled=!token;say(token?"You have changes that are not saved yet.":"Preview only: log in to save.")};
 addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
 
-const NAMES={hero:"Top of the page",numbers:"Number boxes",scholar:"Google Scholar box",show:"Show on website",showMeeting:"Show the 'Request a meeting' button",youtube:"YouTube boxes",headings:"Section titles",about:"About me",experience:"Experience",skills:"Skills",certifications:"Certifications",education:"Education (add PhD here)",research:"Research",publications:"Publications (journal papers)",papers:"Papers added or corrected by hand",auto:"Get papers from ORCID automatically",hide:"Hide this paper",authors:"Authors (empty = automatic)",citations:"Citations (empty = automatic)",journal:"Journal (empty = automatic)",link:"Link or DOI",year:"Year",projects:"Projects",sections:"New sections",courses:"Courses",gallery:"Gallery",contact:"Contact",links:"Links",footer:"Bottom line",skillsHint:"Hint under skills",
+const NAMES={hero:"Top of the page",numbers:"Number boxes",scholar:"Google Scholar box",show:"Show on website",showMeeting:"Show the 'Request a meeting' button",youtube:"YouTube boxes",headings:"Section titles",about:"About me",experience:"Experience",skills:"Skills",certifications:"Certifications",education:"Education (add PhD here)",research:"Research",order:"Order of the sections on the website",publications:"Publications (journal papers)",papers:"Papers added or corrected by hand",auto:"Get papers from ORCID automatically",hide:"Hide this paper",authors:"Authors (empty = automatic)",citations:"Citations (empty = automatic)",journal:"Journal (empty = automatic)",link:"Link or DOI",year:"Year",projects:"Projects",sections:"New sections",courses:"Courses",gallery:"Gallery",contact:"Contact",links:"Links",footer:"Bottom line",skillsHint:"Hint under skills",
   folders:"Folders",highlights:"Top slideshow photos",photos:"Photos",paragraphs:"Paragraphs",points:"Points",tools:"Tools",items:"Names in the list",certificates:"Certificate pictures",interests:"Research interests",title:"Title",name:"Name",image:"Picture",logo:"Logo",cv:"CV / resume file (PDF)"};
 const label=k=>NAMES[k]||k.replace(/([A-Z])/g," $1").replace(/^./,c=>c.toUpperCase());
 // what a new entry looks like, by list name
@@ -102,7 +104,7 @@ const moveButtons=(arr,i)=>{
 };
 const open=new Set();
 // a different picture for each main section, so they are easy to tell apart
-const ICONS={gallery:"🖼️",about:"👤",publications:"📄",hero:"🏠",experience:"💼",education:"🎓",projects:"🛠️",sections:"➕",skills:"⚙️",certifications:"📜",research:"🔬",courses:"📚",contact:"✉️",links:"🔗",numbers:"🔢",scholar:"📊",youtube:"▶️",headings:"🔤",skillsHint:"💡",footer:"🔻"};
+const ICONS={gallery:"🖼️",about:"👤",order:"↕️",publications:"📄",hero:"🏠",experience:"💼",education:"🎓",projects:"🛠️",sections:"➕",skills:"⚙️",certifications:"📜",research:"🔬",courses:"📚",contact:"✉️",links:"🔗",numbers:"🔢",scholar:"📊",youtube:"▶️",headings:"🔤",skillsHint:"💡",footer:"🔻"};
 function box(id,title,...kids){
   const d=el("details",{open:open.has(id)},el("summary",{textContent:ICONS[id]?ICONS[id]+"  "+title:title}),...kids);
   d.ontoggle=()=>d.open?open.add(id):open.delete(id);
@@ -117,7 +119,17 @@ function photoList(arr,key,id){
   });
   return box(id,`📷 ${label(key)} (${arr.length})`,picker("➕ Add photos","image/*",true,async list=>{for(const f of list)arr.push(await addImage(f));open.add(id);changed();draw()}),grid);
 }
+// the sections of the website, in the order they are shown
+const PARTS={about:"About me",exp:"Experience",edu:"Education",projects:"Research and Publications",skills:"Skills",certs:"Certifications",work:"Projects",courses:"Courses",gallery:"Gallery",extra:"New sections",contact:"Contact"};
+function orderList(arr,id){
+  const rows=arr.map((part,i)=>{
+    const [up,down]=moveButtons(arr,i).children; // no remove button: a section is only moved
+    return el("div",{className:"part"},el("span",{textContent:(i+1)+". "+(PARTS[part]||part)}),up,down);
+  });
+  return box(id,label("order"),...rows);
+}
 function field(obj,key,id){
+  if(key==="order")return orderList(obj[key],id);
   const v=obj[key];
   if(Array.isArray(v)){
     if(key==="photos"||key==="highlights")return photoList(v,key,id);
@@ -185,7 +197,8 @@ function draw(){
   if(!base)return $("form").replaceChildren(); // the editor appears only after login
   const y=scrollY;
   data.sections??=[];
-  const order=["gallery","about","hero","experience","education","projects","sections","skills","certifications","research","publications","courses","contact","links","numbers","youtube","headings","skillsHint","footer"];
+  data.order=[...new Set([...(data.order||[]),...Object.keys(PARTS)])].filter(p=>p in PARTS);
+  const order=["order","gallery","about","hero","experience","education","projects","sections","skills","certifications","research","publications","courses","contact","links","numbers","youtube","headings","skillsHint","footer"];
   $("form").replaceChildren(...order.filter(k=>k in data).map(k=>field(data,k,k)));
   filter();
   scrollTo(0,y);

@@ -257,6 +257,18 @@ async function publications(orcid){
 }
 publications((LINKS.orcid||"").match(/\d{4}-\d{4}-\d{4}-\d{3}[\dX]/)?.[0]);
 
+// put the sections and their menu links in the order chosen in the editor ("extra" = sections added there)
+{
+  const main=document.getElementById("top"),end=main.querySelector("footer"),nav=document.querySelector("header nav");
+  const all=["about","exp","edu","projects","skills","certs","work","courses","gallery","extra","contact"];
+  const saved=(window.SITE.order||[]).filter(id=>all.includes(id));
+  for(const id of [...saved,...all.filter(id=>!saved.includes(id))]){
+    const q=id==="extra"?'[id^="extra-"]':"#"+id;
+    main.querySelectorAll("section"+q).forEach(s=>main.insertBefore(s,end));
+    nav.querySelectorAll(id==="extra"?'a[href^="#extra-"]':`a[href="#${id}"]`).forEach(a=>nav.append(a));
+  }
+}
+
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("on");io.unobserve(e.target);
  e.target.querySelectorAll("[data-n]").forEach(el=>{const n=+el.dataset.n,t0=performance.now();const step=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1200));el.textContent=Math.round(n*p);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}));
 document.querySelectorAll(".reveal").forEach(e=>io.observe(e));

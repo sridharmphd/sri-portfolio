@@ -66,13 +66,13 @@ const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(t
 const changed=()=>{dirty=true;$("save").disabled=!token;say(token?"You have changes that are not saved yet.":"Preview only: log in to save.")};
 addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
 
-const NAMES={hero:"Top of the page",numbers:"Number boxes",scholar:"Google Scholar box",show:"Show on website",showMeeting:"Show the 'Request a meeting' button",youtube:"YouTube boxes",headings:"Section titles",about:"About me",experience:"Experience",skills:"Skills",certifications:"Certifications",education:"Education (add PhD here)",research:"Research",projects:"Projects",sections:"New sections",courses:"Courses",gallery:"Gallery",contact:"Contact",links:"Links",footer:"Bottom line",skillsHint:"Hint under skills",
+const NAMES={hero:"Top of the page",numbers:"Number boxes",scholar:"Google Scholar box",show:"Show on website",showMeeting:"Show the 'Request a meeting' button",youtube:"YouTube boxes",headings:"Section titles",about:"About me",experience:"Experience",skills:"Skills",certifications:"Certifications",education:"Education (add PhD here)",research:"Research",publications:"Publications (journal papers)",papers:"Papers added or corrected by hand",auto:"Get papers from ORCID automatically",hide:"Hide this paper",authors:"Authors (empty = automatic)",citations:"Citations (empty = automatic)",journal:"Journal (empty = automatic)",link:"Link or DOI",year:"Year",projects:"Projects",sections:"New sections",courses:"Courses",gallery:"Gallery",contact:"Contact",links:"Links",footer:"Bottom line",skillsHint:"Hint under skills",
   folders:"Folders",highlights:"Top slideshow photos",photos:"Photos",paragraphs:"Paragraphs",points:"Points",tools:"Tools",items:"Names in the list",certificates:"Certificate pictures",interests:"Research interests",title:"Title",name:"Name",image:"Picture",logo:"Logo",cv:"CV / resume file (PDF)"};
 const label=k=>NAMES[k]||k.replace(/([A-Z])/g," $1").replace(/^./,c=>c.toUpperCase());
 // what a new entry looks like, by list name
-const NEW={numbers:{number:"",suffix:"",label:"",show:true},experience:{role:"",place:"",dates:"",points:[""]},skills:{title:"",tools:[]},tools:{name:"",image:""},certifications:{title:"",items:[],certificates:[]},certificates:{name:"",image:""},education:{degree:"",college:""},projects:{title:"",description:""},sections:{title:"",show:true,paragraphs:[""],photos:[]},folders:{title:"",photos:[]}};
+const NEW={numbers:{number:"",suffix:"",label:"",show:true},experience:{role:"",place:"",dates:"",points:[""]},skills:{title:"",tools:[]},tools:{name:"",image:""},certifications:{title:"",items:[],certificates:[]},certificates:{name:"",image:""},education:{degree:"",college:""},projects:{title:"",description:""},papers:{title:"",year:"",authors:"",journal:"",link:"",citations:"",hide:false},sections:{title:"",show:true,paragraphs:[""],photos:[]},folders:{title:"",photos:[]}};
 // lists where a new entry goes first
-const FIRST=new Set(["experience","education","projects"]);
+const FIRST=new Set(["experience","education","projects","papers"]);
 
 const src=p=>files.has(p)?files.get(p).url:p;
 const toB64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(",")[1]);r.onerror=no;r.readAsDataURL(blob)});
@@ -102,7 +102,7 @@ const moveButtons=(arr,i)=>{
 };
 const open=new Set();
 // a different picture for each main section, so they are easy to tell apart
-const ICONS={gallery:"🖼️",about:"👤",hero:"🏠",experience:"💼",education:"🎓",projects:"🛠️",sections:"➕",skills:"⚙️",certifications:"📜",research:"🔬",courses:"📚",contact:"✉️",links:"🔗",numbers:"🔢",scholar:"📊",youtube:"▶️",headings:"🔤",skillsHint:"💡",footer:"🔻"};
+const ICONS={gallery:"🖼️",about:"👤",publications:"📄",hero:"🏠",experience:"💼",education:"🎓",projects:"🛠️",sections:"➕",skills:"⚙️",certifications:"📜",research:"🔬",courses:"📚",contact:"✉️",links:"🔗",numbers:"🔢",scholar:"📊",youtube:"▶️",headings:"🔤",skillsHint:"💡",footer:"🔻"};
 function box(id,title,...kids){
   const d=el("details",{open:open.has(id)},el("summary",{textContent:ICONS[id]?ICONS[id]+"  "+title:title}),...kids);
   d.ontoggle=()=>d.open?open.add(id):open.delete(id);
@@ -185,7 +185,7 @@ function draw(){
   if(!base)return $("form").replaceChildren(); // the editor appears only after login
   const y=scrollY;
   data.sections??=[];
-  const order=["gallery","about","hero","experience","education","projects","sections","skills","certifications","research","courses","contact","links","numbers","scholar","youtube","headings","skillsHint","footer"];
+  const order=["gallery","about","hero","experience","education","projects","sections","skills","certifications","research","publications","courses","contact","links","numbers","youtube","headings","skillsHint","footer"];
   $("form").replaceChildren(...order.filter(k=>k in data).map(k=>field(data,k,k)));
   filter();
   scrollTo(0,y);

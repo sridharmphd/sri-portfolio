@@ -168,6 +168,10 @@ header nav a:last-child{margin-right:40px}
 .interests ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:10px 0 0}
 .interests li{border:1px solid var(--line);border-radius:10px;padding:4px 12px;font-size:14px}
 .interests{margin-bottom:14px}
+.pub{display:flex;gap:18px;align-items:flex-start;margin-top:12px;flex-wrap:wrap}
+.pub>div{flex:1;min-width:200px}
+a.pub{color:inherit;text-decoration:none}
+.cites{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:20px;padding:2px 10px}
 </style>
 </head>
 <body>
@@ -202,13 +206,13 @@ const linked=p=>p.replace(/Cad Cam Tamil/g,`<a href="${LINKS.website}" target="_
 let c0=0;const CFIRST=DATA.certifications.map(c=>{const n=c0;c0+=c.certificates.length;return n});
 document.getElementById("top").innerHTML=
 `<div class="hero"><div><h1>${HERO.name}</h1><p class="role">${HERO.headline}</p><p class="post">${HERO.position}</p><p class="mute">${HERO.summary}</p><a class="btn" href="#exp">${HERO.buttonExperience}</a><a class="btn" href="#contact">${HERO.buttonContact}</a><a class="btn" href="${HERO.cv}" download="CV_Sridhar_Mohanasundararajan.pdf">${HERO.buttonCV}</a></div>${gear}</div>
-<div class="stats">${$(n=>`<div class="card reveal"><div class="num"><span data-n="${+n.number||0}">0</span>${n.suffix}</div><div class="mute">${n.label}</div></div>`,DATA.numbers.filter(n=>n.show!==false))}${DATA.scholar?.show&&DATA.scholar.number?`<a class="card reveal scholar" href="${DATA.scholar.link}" target="_blank" rel="noopener"><div class="num">${DATA.scholar.number}</div><div class="mute">${DATA.scholar.label}</div></a>`:""}</div>`
+<div class="stats">${$(n=>`<div class="card reveal"><div class="num"><span data-n="${+n.number||0}">0</span>${n.suffix}</div><div class="mute">${n.label}</div></div>`,DATA.numbers.filter(n=>n.show!==false))}</div>`
 +sec("about",HEAD.about,`<div class="about">${photo(DATA.about.image,"Profile photo")}<div class="card reveal story">${$(p=>`<p>${linked(p)}</p>`,DATA.about.paragraphs)}<p class="mute">${DATA.about.languages}</p></div></div>`)
 +sec("exp",HEAD.experience,`<div class="tl">${$(e=>`<div class="card reveal"><b>${e.role}</b> <span class="mute">· ${e.dates}</span><div class="role">${e.place}</div><ul>${$(x=>`<li>${x}</li>`,e.points)}</ul></div>`,DATA.experience)}</div>`)
 +sec("skills",HEAD.skills,`<div class="skillgrid">${$(g=>`<div class="card reveal skill"><b>${g.title}</b><div class="tools">${$(x=>x.image?`<button type="button" class="tool" data-pic="${x.image}" data-name="${x.name}"><img src="${x.image}" alt="" loading="lazy">${x.name}</button>`:`<span class="tool">${x.name}</span>`,g.tools)}</div></div>`,DATA.skills)}</div><p class="mute hint">${DATA.skillsHint}</p>`)
 +sec("certs",HEAD.certifications,`<div class="certgrid">${DATA.certifications.map((c,k)=>{const n=c.certificates.length;return `<button type="button" class="card reveal certcard" data-g="${k}" aria-haspopup="dialog"><span class="head"><b>${c.title}</b><span class="count">${c.items.length} &rsaquo;</span></span><span class="peek">${c.certificates.slice(0,4).map(x=>`<img src="${x.image}" alt="" loading="lazy">`).join("")}${n>4?`<em>+${n-4}</em>`:""}</span></button>`}).join("")}</div>${link(LINKS.credly,"Verify badges on Credly")}${DATA.certifications.map((c,k)=>`<dialog class="group" aria-label="${c.title}"><h3>${c.title}</h3><ul>${$(x=>`<li>${x}</li>`,c.items)}</ul><div class="minis">${c.certificates.map((x,j)=>`<button type="button" class="thumb" data-c="${CFIRST[k]+j}" title="${x.name}" aria-label="Enlarge certificate: ${x.name}"><img src="${x.image}" alt="${x.name}" loading="lazy"></button>`).join("")}</div><form method="dialog"><button class="close">Close</button></form></dialog>`).join("")}`)
 +sec("edu",HEAD.education,`<div class="grid">${$(e=>card(e.degree,e.college),DATA.education)}</div>`)
-+sec("projects",HEAD.research,`<div class="card reveal interests"><b>${DATA.research.title}</b><ul>${$(x=>`<li>${x}</li>`,DATA.research.interests)}</ul></div><p class="card reveal">${DATA.research.note}</p>${link(LINKS.orcid,"ORCID profile")}`)
++sec("projects",HEAD.research,`<div class="card reveal interests"><b>${DATA.research.title}</b><ul>${$(x=>`<li>${x}</li>`,DATA.research.interests)}</ul></div><p class="card reveal">${DATA.research.note}</p>${link(LINKS.orcid,"ORCID profile")}<div id="pubs"></div>`)
 +(DATA.projects.length?sec("work",HEAD.projects,`<div class="grid">${$(p=>card(p.title,p.description),DATA.projects)}</div>`):"")
 +sec("courses",HEAD.courses,`<div class="coursepair"><div class="card reveal brand"><a href="${LINKS.website}" target="_blank" rel="noopener"><img src="${YT.logo}" alt="Cad Cam Tamil logo" width="96" height="90"></a><p>${DATA.courses.text.replace("{subscribers}",`<span id="subs-text">${YT.subscribers}</span>`).replace("{videos}",`<span id="vids-text">${YT.videos}</span>`)}</p></div><div class="card reveal yt"><h3>YouTube</h3><a href="${LINKS.website}" target="_blank" rel="noopener"><b>${YT.tamilLabel}</b><span class="mute"><span class="num" id="subs-ta">${YT.subscribers}</span> subscribers<span id="vids-ta"></span></span></a><a href="${LINKS.youtubeEnglish}" target="_blank" rel="noopener" id="subs-en-card" hidden><b>${YT.englishLabel}</b><span class="mute"><span class="num" id="subs-en"></span> subscribers<span id="vids-en"></span></span></a></div></div>${link(LINKS.youtubeTamil,"YouTube: Tamil")}${link(LINKS.youtubeEnglish,"YouTube: English")}${link(LINKS.udemy,"Udemy")}${link(LINKS.website,"Cad Cam Tamil")}`)
 +sec("gallery",HEAD.gallery,`<div class="card reveal wide">${show(0,"Highlights")}</div><div class="grid pairs">${DATA.gallery.folders.map((f,i)=>`<figure class="card reveal">${show(i+1,f.title)}<figcaption>${f.title}</figcaption></figure>`).join("")}</div>`)
@@ -217,6 +221,41 @@ document.getElementById("top").innerHTML=
 +sec("contact",HEAD.contact,`<p class="card reveal">${DATA.contact.text}<br><a href="mailto:${DATA.contact.email}">${DATA.contact.email}</a><br><span class="mute">${DATA.contact.location}</span></p>${DATA.contact.showMeeting!==false?link(LINKS.meeting,"Request a meeting"):""}${link(LINKS.linkedin,"LinkedIn")}`)
 +`<footer>© ${new Date().getFullYear()} ${DATA.footer}</footer>`;
 for(const[id,k]of[["exp","experience"],["skills","skills"],["certs","certifications"],["edu","education"],["projects","research"],["courses","courses"],["gallery","gallery"],["contact","contact"]])document.querySelector(`nav a[href="#${id}"]`).innerHTML=HEAD[k];
+
+// publications: papers come from ORCID, citation counts and authors from Crossref (by DOI),
+// and anything typed in the editor adds to or overrides them. Nothing is shown while there are no papers.
+async function publications(orcid){
+  const P=window.SITE.publications;
+  if(!P||P.show===false)return;
+  const norm=t=>String(t||"").toLowerCase().replace(/[^\p{L}\p{N}]/gu,"");
+  const doiOf=t=>(String(t||"").match(/10\.\d{4,9}\/\S+/)||[""])[0].toLowerCase();
+  const get=async u=>{const r=await fetch(u,{headers:{Accept:"application/json"}});if(!r.ok)throw new Error(r.status);return r.json()};
+  let list=[];
+  if(P.auto!==false&&orcid)try{
+    list=((await get(`https://pub.orcid.org/v3.0/${orcid}/works`)).group||[]).map(g=>{
+      const w=g["work-summary"][0],doi=doiOf((g["external-ids"]?.["external-id"]||[]).find(i=>i["external-id-type"]==="doi")?.["external-id-value"]);
+      return {year:w["publication-date"]?.year?.value||"",title:w.title?.title?.value||"",journal:w["journal-title"]?.value||"",doi,link:doi?"https://doi.org/"+doi:w.url?.value||""}});
+  }catch(e){}
+  for(const m of P.papers||[]){
+    const doi=doiOf(m.link),old=list.find(x=>(doi&&x.doi===doi)||(norm(m.title)&&norm(x.title)===norm(m.title)));
+    const typed=Object.fromEntries(Object.entries(m).filter(([,v])=>v!==""));
+    if(doi)typed.doi=doi;
+    if(old)Object.assign(old,typed);else list.push(typed);
+  }
+  list=list.filter(x=>!x.hide&&x.title);
+  await Promise.all(list.filter(x=>x.doi).map(async x=>{try{
+    const w=(await get("https://api.crossref.org/works/"+encodeURIComponent(x.doi))).message;
+    x.authors||=(w.author||[]).map(a=>[a.given,a.family].filter(Boolean).join(" ")||a.name).join(", ");
+    x.journal||=(w["container-title"]||[])[0]||"";
+    x.citations||=w["is-referenced-by-count"];
+  }catch(e){}}));
+  if(!list.length)return;
+  list.sort((a,b)=>(+b.year||0)-(+a.year||0));
+  document.getElementById("pubs").innerHTML=`<h3>${esc(P.title||"Publications")}</h3>`+$(x=>{
+    const t=esc(String(x.title)),url=/^https?:\/\//i.test(x.link||"")?esc(x.link):"",by=[x.authors,x.journal].filter(Boolean).map(v=>esc(String(v))).join(" · ");
+    return `<${url?`a href="${url}" target="_blank" rel="noopener"`:"div"} class="card pub"><b class="role">${esc(String(x.year||""))}</b><div><b>${t}</b><div class="mute">${by}</div></div>${+x.citations>0?`<span class="cites">${+x.citations} citation${+x.citations>1?"s":""}</span>`:""}</${url?"a":"div"}>`},list);
+}
+publications((LINKS.orcid||"").match(/\d{4}-\d{4}-\d{4}-\d{3}[\dX]/)?.[0]);
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("on");io.unobserve(e.target);
  e.target.querySelectorAll("[data-n]").forEach(el=>{const n=+el.dataset.n,t0=performance.now();const step=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1200));el.textContent=Math.round(n*p);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}));

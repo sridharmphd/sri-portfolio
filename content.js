@@ -35,6 +35,12 @@ window.SITE={
   "label": "Google Scholar citations",
   "link": ""
  },
+ "publications": {
+  "title": "Publications",
+  "show": true,
+  "auto": true,
+  "papers": []
+ },
  "youtube": {
   "subscribers": "67K+",
   "videos": "1,347+",

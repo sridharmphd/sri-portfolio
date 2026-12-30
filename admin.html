@@ -82,7 +82,7 @@ const NAMES={hero:"Top of the page",numbers:"Number boxes",scholar:"Google Schol
   folders:"Folders",highlights:"Top slideshow photos",photos:"Photos",paragraphs:"Paragraphs",points:"Points",tools:"Tools",items:"Names in the list",certificates:"Certificate pictures",interests:"Research interests",title:"Title",name:"Name",image:"Picture",logo:"Logo",cv:"CV / resume file (PDF)"};
 const label=k=>NAMES[k]||k.replace(/([A-Z])/g," $1").replace(/^./,c=>c.toUpperCase());
 // what a new entry looks like, by list name
-const NEW={numbers:{number:"",suffix:"",label:"",show:true},experience:{role:"",place:"",dates:"",points:[""]},skills:{title:"",tools:[]},tools:{name:"",image:""},certifications:{title:"",items:[],certificates:[]},certificates:{name:"",image:""},education:{degree:"",college:""},projects:{show:false,title:"",role:"",funder:"",period:"",description:"",web:""},papers:{title:"",year:"",authors:"",journal:"",link:"",citations:"",hide:false},sections:{title:"",show:true,paragraphs:[""],photos:[]},folders:{title:"",photos:[]}};
+const NEW={numbers:{number:"",suffix:"",label:"",show:true},experience:{role:"",place:"",dates:"",points:[""]},skills:{title:"",tools:[]},tools:{name:"",image:""},certifications:{title:"",items:[],certificates:[]},certificates:{name:"",image:""},education:{degree:"",college:""},projects:{show:false,title:"",role:"",funder:"",period:"",description:"",web:"",photos:[]},papers:{title:"",year:"",authors:"",journal:"",link:"",citations:"",hide:false},sections:{title:"",show:true,paragraphs:[""],photos:[]},folders:{title:"",photos:[]}};
 // lists where a new entry goes first
 const FIRST=new Set(["experience","education","projects","papers"]);
 

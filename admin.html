@@ -42,6 +42,14 @@ label.check input{width:auto;margin-right:6px}
 #form>details:not([open])>summary .ic{display:block;font-size:26px}
 #form>details[open]{grid-column:1/-1}
 #form>details>summary .ic{margin-right:6px}
+#help{font-size:14px}
+#help dt{font-weight:600;margin-top:10px}
+#help dd{margin:0;color:#6b4434}
+/* wide screen: the help stays at the right side */
+@media(min-width:1180px){
+  #help{position:fixed;right:12px;top:76px;width:270px;max-height:calc(100vh - 92px);overflow:auto;margin:0;box-sizing:border-box}
+  main{margin-right:300px}
+}
 </style>
 </head>
 <body>
@@ -62,6 +70,29 @@ label.check input{width:auto;margin-right:6px}
     </details>
   </section>
   <input type="search" id="find" placeholder="🔍 Search, for example: CV, photos, skills" aria-label="Search the editor" hidden>
+  <details id="help" hidden><summary>❓ Help: what you can do where</summary>
+    <dl>
+      <dt>💾 Saving</dt><dd>After any change, press <b>Save to website</b> at the top. The website updates in a few minutes (Ctrl+F5 to refresh).</dd>
+      <dt>🔍 Search</dt><dd>Type what you are looking for, and that box opens.</dd>
+      <dt>↕️ Order</dt><dd>Move website sections up or down with ↑ ↓.</dd>
+      <dt>🖼️ Gallery</dt><dd>Photo folders: add or remove photos. ★ Top also puts a photo in the top slideshow.</dd>
+      <dt>👤 About me</dt><dd>The paragraphs about you.</dd>
+      <dt>🏠 Top of the page</dt><dd>Name, headline, position and CV (PDF).</dd>
+      <dt>💼 Experience</dt><dd>Your jobs. ➕ Add for a new one.</dd>
+      <dt>🎓 Education</dt><dd>Your degrees. Add the PhD here when completed.</dd>
+      <dt>🛠️ Projects</dt><dd>➕ Add → fill in details and photos → tick <b>Show on website</b> → Save.</dd>
+      <dt>➕ New sections</dt><dd>Make a new section on the website.</dd>
+      <dt>⚙️ Skills</dt><dd>Software and machine names, with pictures.</dd>
+      <dt>📜 Certifications</dt><dd>Certificate names and pictures.</dd>
+      <dt>🔬 Research</dt><dd>Your research interests.</dd>
+      <dt>📄 Publications</dt><dd>Papers come automatically from ORCID. Add a missing one or correct details here.</dd>
+      <dt>📚 Courses</dt><dd>Details about your courses.</dd>
+      <dt>✉️ Contact · 🔗 Links</dt><dd>Contact details and links (YouTube, LinkedIn, ORCID).</dd>
+      <dt>🔢 Number boxes · ▶️ YouTube boxes</dt><dd>The numbers at the top and the subscriber boxes.</dd>
+      <dt>🔤 Section titles</dt><dd>The heading of each section.</dd>
+      <dt>⚠️ Take care</dt><dd>This website is public. Do not save passport or phone numbers, or confidential project details, even with the tick off.</dd>
+    </dl>
+  </details>
   <div id="form"></div>
 </main>
 <script src="content.js"></script>
@@ -202,8 +233,9 @@ function filter(){
   for(const d of $("form").children)walk(d,false);
 }
 $("find").oninput=filter;
+$("help").open=matchMedia("(min-width:1180px)").matches; // open beside the tiles on a wide screen, closed on a small one
 function draw(){
-  $("find").hidden=!base;
+  $("find").hidden=$("help").hidden=!base;
   if(!base)return $("form").replaceChildren(); // the editor appears only after login
   const y=scrollY;
   data.sections??=[];

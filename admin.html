@@ -16,8 +16,11 @@ button.main{background:#e5561d;color:#fff;font-weight:600}
 button:disabled{opacity:.45;cursor:default}
 .pick input{display:none}
 details{background:#fff;border:1px solid #f0d5c4;border-radius:12px;padding:8px 12px;margin:10px 0}
-summary{cursor:pointer;font-weight:600;min-height:32px}
+summary{cursor:pointer;font-weight:600;font-size:18px;margin:-8px -12px;padding:16px 14px;border-radius:12px}
+summary:hover,summary:focus-visible{background:#ffe9dc}
+details[open]>summary{margin-bottom:6px;background:#ffe9dc}
 label{display:block;font-size:14px;margin:10px 0 2px;color:#8a5a43}
+#find{box-sizing:border-box;width:100%;font:inherit;font-size:18px;padding:12px 16px;border:2px solid #e5561d;border-radius:30px}
 input[type=text],input[type=password],textarea{box-sizing:border-box;width:100%;font:inherit;padding:8px;border:1px solid #d9b8a5;border-radius:8px}
 .bar{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin:6px 0}
 .bar button{min-height:32px;padding:2px 10px}
@@ -46,6 +49,7 @@ label.check input{width:auto;margin-right:6px}
       <p style="font-size:14px">Make the key once at github.com → Settings → Developer settings → Fine-grained tokens. Repository access: only <b>sri-portfolio</b>. Permission: <b>Contents: Read and write</b>. Never share this key and do not use it on a public computer.</p>
     </details>
   </section>
+  <input type="search" id="find" placeholder="🔍 Search, for example: CV, photos, skills" aria-label="Search the editor" hidden>
   <div id="form"></div>
 </main>
 <script src="content.js"></script>
@@ -63,7 +67,7 @@ const changed=()=>{dirty=true;$("save").disabled=!token;say(token?"You have chan
 addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
 
 const NAMES={hero:"Top of the page",numbers:"Number boxes",scholar:"Google Scholar box",show:"Show on website",showMeeting:"Show the 'Request a meeting' button",youtube:"YouTube boxes",headings:"Section titles",about:"About me",experience:"Experience",skills:"Skills",certifications:"Certifications",education:"Education (add PhD here)",research:"Research",projects:"Projects",sections:"New sections",courses:"Courses",gallery:"Gallery",contact:"Contact",links:"Links",footer:"Bottom line",skillsHint:"Hint under skills",
-  folders:"Folders",highlights:"Top slideshow photos",photos:"Photos",paragraphs:"Paragraphs",points:"Points",tools:"Tools",items:"Names in the list",certificates:"Certificate pictures",interests:"Research interests",title:"Title",name:"Name",image:"Picture",logo:"Logo",cv:"CV file (PDF)"};
+  folders:"Folders",highlights:"Top slideshow photos",photos:"Photos",paragraphs:"Paragraphs",points:"Points",tools:"Tools",items:"Names in the list",certificates:"Certificate pictures",interests:"Research interests",title:"Title",name:"Name",image:"Picture",logo:"Logo",cv:"CV / resume file (PDF)"};
 const label=k=>NAMES[k]||k.replace(/([A-Z])/g," $1").replace(/^./,c=>c.toUpperCase());
 // what a new entry looks like, by list name
 const NEW={numbers:{number:"",suffix:"",label:"",show:true},experience:{role:"",place:"",dates:"",points:[""]},skills:{title:"",tools:[]},tools:{name:"",image:""},certifications:{title:"",items:[],certificates:[]},certificates:{name:"",image:""},education:{degree:"",college:""},projects:{title:"",description:""},sections:{title:"",show:true,paragraphs:[""],photos:[]},folders:{title:"",photos:[]}};
@@ -97,8 +101,10 @@ const moveButtons=(arr,i)=>{
     go("✕","Remove",()=>arr.splice(i,1),false));
 };
 const open=new Set();
+// a different picture for each main section, so they are easy to tell apart
+const ICONS={gallery:"🖼️",about:"👤",hero:"🏠",experience:"💼",education:"🎓",projects:"🛠️",sections:"➕",skills:"⚙️",certifications:"📜",research:"🔬",courses:"📚",contact:"✉️",links:"🔗",numbers:"🔢",scholar:"📊",youtube:"▶️",headings:"🔤",skillsHint:"💡",footer:"🔻"};
 function box(id,title,...kids){
-  const d=el("details",{open:open.has(id)},el("summary",{textContent:title}),...kids);
+  const d=el("details",{open:open.has(id)},el("summary",{textContent:ICONS[id]?ICONS[id]+"  "+title:title}),...kids);
   d.ontoggle=()=>d.open?open.add(id):open.delete(id);
   return d;
 }
@@ -148,12 +154,40 @@ function text(obj,key,caption){
   input.value=v;input.oninput=()=>{obj[key]=input.value;changed()};
   return caption?el("label",{},caption,input):input;
 }
+// search: show only the boxes that contain the words, and open them; clearing closes what search opened
+function filter(){
+  const q=$("find").value.trim().toLowerCase();
+  const has=t=>t.toLowerCase().includes(q);
+  const match=c=>has(c.textContent)||[c,...c.querySelectorAll("input,textarea")].some(i=>(i.type==="text"||i.type==="textarea")&&has(i.value));
+  const walk=(d,all)=>{
+    if(d.tagName!=="DETAILS"){const m=!q||match(d);d.hidden=!(m||all);return m&&!!q}
+    const titled=!!q&&has(d.firstElementChild.textContent);
+    let inside=false,own=false;
+    for(const c of d.children){
+      if(c.tagName==="SUMMARY")continue;
+      if(c.tagName==="DETAILS"){if(walk(c,all||titled))inside=true;continue}
+      const m=!!q&&match(c);
+      c.hidden=!!q&&!m&&!titled&&!all; // inside an opened box, show just the matching fields
+      if(m)own=true;
+    }
+    const hit=!q||titled||inside||own;
+    d.hidden=!(hit||all);
+    const want=!!q&&(inside||own);
+    if(want&&!d.open){d.open=true;d.dataset.found="1"}
+    else if(!want&&d.dataset.found){d.open=false;delete d.dataset.found}
+    return hit&&!!q;
+  };
+  for(const d of $("form").children)walk(d,false);
+}
+$("find").oninput=filter;
 function draw(){
+  $("find").hidden=!base;
   if(!base)return $("form").replaceChildren(); // the editor appears only after login
   const y=scrollY;
   data.sections??=[];
   const order=["gallery","about","hero","experience","education","projects","sections","skills","certifications","research","courses","contact","links","numbers","scholar","youtube","headings","skillsHint","footer"];
   $("form").replaceChildren(...order.filter(k=>k in data).map(k=>field(data,k,k)));
+  filter();
   scrollTo(0,y);
 }
 

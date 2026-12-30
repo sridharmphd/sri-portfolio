@@ -10,7 +10,7 @@
 body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#fff7f1;color:#2b1a12}
 header{position:sticky;top:0;z-index:2;background:#fff;border-bottom:2px solid #e5561d;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 header b{margin-right:auto}
-main{max-width:860px;margin:auto;padding:16px}
+main{max-width:1100px;margin:auto;padding:16px}
 button,.pick{font:inherit;min-height:40px;padding:6px 14px;border:1px solid #e5561d;border-radius:10px;background:#fff;color:#2b1a12;cursor:pointer;display:inline-flex;align-items:center}
 button.main{background:#e5561d;color:#fff;font-weight:600}
 button:disabled{opacity:.45;cursor:default}
@@ -32,24 +32,18 @@ img.th{max-width:100%;height:100px;object-fit:contain;display:block;margin:auto}
 #msg{padding:8px 16px;background:#ffe9dc}
 #msg:empty,[hidden]{display:none!important}
 label.check input{width:auto;margin-right:6px}
-/* main sections as small tiles, all on one screen; an opened one takes the full width */
-#form{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));grid-auto-flow:dense;gap:8px;margin-top:10px}
+/* main sections as tiles, laid out for a computer screen; an opened one takes the full width */
+#form{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));grid-auto-flow:dense;gap:10px;margin-top:10px}
 #form>details{margin:0;min-width:0}
-#form>:not(details){grid-column:1/-1}
-#form>details>summary{font-size:14px;line-height:1.3}
-#form>details:not([open])>summary{list-style:none;text-align:center;height:100%;box-sizing:border-box;margin:-8px -12px;padding:10px 6px}
+#form>details>summary{font-size:16px;line-height:1.3}
+#form>details:not([open])>summary{list-style:none;display:grid;grid-template-columns:46px 1fr;align-content:center;height:100%;box-sizing:border-box;min-height:74px;margin:-8px -12px;padding:8px 14px}
 #form>details:not([open])>summary::-webkit-details-marker{display:none}
-#form>details:not([open])>summary .ic{display:block;font-size:26px}
+#form>details:not([open])>summary .ic{grid-row:span 2;align-self:center;font-size:30px}
 #form>details[open]{grid-column:1/-1}
 #form>details>summary .ic{margin-right:6px}
-#help{font-size:14px}
-#help dt{font-weight:600;margin-top:10px}
-#help dd{margin:0;color:#6b4434}
-/* wide screen: the help stays at the right side */
-@media(min-width:1180px){
-  #help{position:fixed;right:12px;top:76px;width:270px;max-height:calc(100vh - 92px);overflow:auto;margin:0;box-sizing:border-box}
-  main{margin-right:300px}
-}
+#help{font-size:14px;color:#6b4434;text-align:center;margin:8px 0 0}
+.hint{display:block;font-weight:400;font-size:13px;color:#8a5a43}
+#form>details[open]>summary .hint{display:inline;margin-left:8px}
 </style>
 </head>
 <body>
@@ -70,29 +64,7 @@ label.check input{width:auto;margin-right:6px}
     </details>
   </section>
   <input type="search" id="find" placeholder="🔍 Search, for example: CV, photos, skills" aria-label="Search the editor" hidden>
-  <details id="help" hidden><summary>❓ Help: what you can do where</summary>
-    <dl>
-      <dt>💾 Saving</dt><dd>After any change, press <b>Save to website</b> at the top. The website updates in a few minutes (Ctrl+F5 to refresh).</dd>
-      <dt>🔍 Search</dt><dd>Type what you are looking for, and that box opens.</dd>
-      <dt>↕️ Order</dt><dd>Move website sections up or down with ↑ ↓.</dd>
-      <dt>🖼️ Gallery</dt><dd>Photo folders: add or remove photos. ★ Top also puts a photo in the top slideshow.</dd>
-      <dt>👤 About me</dt><dd>The paragraphs about you.</dd>
-      <dt>🏠 Top of the page</dt><dd>Name, headline, position and CV (PDF).</dd>
-      <dt>💼 Experience</dt><dd>Your jobs. ➕ Add for a new one.</dd>
-      <dt>🎓 Education</dt><dd>Your degrees. Add the PhD here when completed.</dd>
-      <dt>🛠️ Projects</dt><dd>➕ Add → fill in details and photos → tick <b>Show on website</b> → Save.</dd>
-      <dt>➕ New sections</dt><dd>Make a new section on the website.</dd>
-      <dt>⚙️ Skills</dt><dd>Software and machine names, with pictures.</dd>
-      <dt>📜 Certifications</dt><dd>Certificate names and pictures.</dd>
-      <dt>🔬 Research</dt><dd>Your research interests.</dd>
-      <dt>📄 Publications</dt><dd>Papers come automatically from ORCID. Add a missing one or correct details here.</dd>
-      <dt>📚 Courses</dt><dd>Details about your courses.</dd>
-      <dt>✉️ Contact · 🔗 Links</dt><dd>Contact details and links (YouTube, LinkedIn, ORCID).</dd>
-      <dt>🔢 Number boxes · ▶️ YouTube boxes</dt><dd>The numbers at the top and the subscriber boxes.</dd>
-      <dt>🔤 Section titles</dt><dd>The heading of each section.</dd>
-      <dt>⚠️ Take care</dt><dd>This website is public. Do not save passport or phone numbers, or confidential project details, even with the tick off.</dd>
-    </dl>
-  </details>
+  <p id="help" hidden>Click a box to change it, then press <b>Save to website</b>. The website is public: no passport or phone numbers, nothing confidential.</p>
   <div id="form"></div>
 </main>
 <script src="content.js"></script>
@@ -144,10 +116,13 @@ const moveButtons=(arr,i)=>{
     go("✕","Remove",()=>arr.splice(i,1),false));
 };
 const open=new Set();
+// one short line of help shown on each main box
+const HINTS={order:"Move sections up or down",gallery:"Add or remove photos",about:"Paragraphs about you",hero:"Name, headline and CV",experience:"Your jobs",education:"Degrees; add PhD here",projects:"Details, photos, then tick Show",sections:"Make a new section",skills:"Software and machines",certifications:"Certificates",research:"Research interests",publications:"Auto from ORCID; edit here",courses:"Your courses",contact:"Contact details",links:"YouTube, LinkedIn, ORCID",numbers:"Numbers at the top",youtube:"Subscriber boxes",headings:"Headings and small texts"};
 // a different picture for each main section, so they are easy to tell apart
 const ICONS={gallery:"🖼️",about:"👤",order:"↕️",publications:"📄",hero:"🏠",experience:"💼",education:"🎓",projects:"🛠️",sections:"➕",skills:"⚙️",certifications:"📜",research:"🔬",courses:"📚",contact:"✉️",links:"🔗",numbers:"🔢",scholar:"📊",youtube:"▶️",headings:"🔤",skillsHint:"💡",footer:"🔻"};
 function box(id,title,...kids){
-  const d=el("details",{open:open.has(id)},el("summary",{},ICONS[id]?el("span",{className:"ic",textContent:ICONS[id]}):null,title),...kids);
+  const d=el("details",{open:open.has(id)},el("summary",{},ICONS[id]?el("span",{className:"ic",textContent:ICONS[id]}):null,title,HINTS[id]?el("span",{className:"hint",textContent:HINTS[id]}):null),...kids);
+  d.dataset.id=id;
   d.ontoggle=()=>d.open?open.add(id):open.delete(id);
   return d;
 }
@@ -233,15 +208,16 @@ function filter(){
   for(const d of $("form").children)walk(d,false);
 }
 $("find").oninput=filter;
-$("help").open=matchMedia("(min-width:1180px)").matches; // open beside the tiles on a wide screen, closed on a small one
 function draw(){
   $("find").hidden=$("help").hidden=!base;
   if(!base)return $("form").replaceChildren(); // the editor appears only after login
   const y=scrollY;
   data.sections??=[];
   data.order=[...new Set([...(data.order||[]),...Object.keys(PARTS)])].filter(p=>p in PARTS);
-  const order=["order","gallery","about","hero","experience","education","projects","sections","skills","certifications","research","publications","courses","contact","links","numbers","youtube","headings","skillsHint","footer"];
+  const order=["order","hero","about","experience","education","research","publications","projects","skills","certifications","courses","gallery","contact","links","numbers","youtube","headings","sections"];
   $("form").replaceChildren(...order.filter(k=>k in data).map(k=>field(data,k,k)));
+  // the two small texts live inside "Section titles", so no loose fields sit under the tiles
+  $("form").querySelector(":scope>[data-id=headings]")?.append(...["skillsHint","footer"].filter(k=>k in data).map(k=>field(data,k,k)));
   filter();
   scrollTo(0,y);
 }

@@ -667,6 +667,7 @@ window.SITE={
   "youtubeTamil": "https://www.youtube.com/@CadCamTamil",
   "youtubeEnglish": "https://www.youtube.com/cadcamengg",
   "udemy": "https://www.udemy.com/user/cad-cam-tamil",
+  "tutorialspoint": "https://market.tutorialspoint.com/profile/cad-cam-tamil",
   "meeting": "https://calendar.google.com/calendar/appointments/schedules/AcZssZ27_GKmy-EJXFOolpHaH1QVceTIOmp-p3JPxDRpG0sp8yrKm9l9e6YmQwMvM1yjRug4pc6L3yT-?gv=true",
   "linkedin": "https://www.linkedin.com/in/sridharm/"
  },
